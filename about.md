@@ -3,6 +3,8 @@ layout: page
 title: About
 description: >-
     Course policies and information.
+nav_exclude: true
+
 ---
 
 # About

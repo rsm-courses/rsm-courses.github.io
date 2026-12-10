@@ -44,6 +44,16 @@ collections:
     output: true
     permalink: /agenda/:path/
 # Default layouts for each collection type
+
+just_the_docs:
+  collections:
+    courses:
+      name: Courses
+      nav_fold: true
+    events:
+      name: Upcoming Events
+      nav_fold: true
+
 defaults:
   - scope:
       path: ''
@@ -68,6 +78,11 @@ defaults:
       type: announcements
     values:
       layout: announcement
+  - scope:
+      path: ''
+      type: courses
+    values:
+      layout: course
 
 compress_html:
   clippings: all
