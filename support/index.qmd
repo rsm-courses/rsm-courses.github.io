@@ -1,30 +1,34 @@
 ---
 title: "Support"
 subtitle: "Stuck on something, or want a second pair of eyes? The Research Software Management team can help."
+page-layout: full
+toc: false
 ---
 
-## What we can help with
-
-::: {.grid}
-::: {.g-col-12 .g-col-md-4}
-### Code review
-A light-touch review of your code or repository: structure, documentation,
-reproducibility and security.
-:::
-::: {.g-col-12 .g-col-md-4}
-### CODECHECK
-An independent check that the code behind your paper reproduces its results,
-in collaboration with [CODECHECK](https://codecheck.org.uk).
-:::
-::: {.g-col-12 .g-col-md-4}
-### Brainstorms
-Planning a new tool or pipeline? Talk through the setup before you start:
-version control, testing, licensing and sharing.
-:::
-:::
+```{=html}
+<div class="topic-grid">
+  <a class="topic-card" href="codecheck/index.html">
+    <span class="topic-icon"><i class="bi bi-patch-check"></i></span>
+    <h3>CODECHECK</h3>
+    <p>An independent check that the code behind your paper reproduces your results. You get a free certificate, whatever the outcome.</p>
+    <span class="pill pill-status">Read more</span>
+  </a>
+  <div class="topic-card">
+    <span class="topic-icon"><i class="bi bi-search"></i></span>
+    <h3>Code review</h3>
+    <p>A light-touch review of your code or repository: structure, documentation, reproducibility and security.</p>
+  </div>
+  <div class="topic-card">
+    <span class="topic-icon"><i class="bi bi-lightbulb"></i></span>
+    <h3>Brainstorms</h3>
+    <p>Planning a new tool or pipeline? Talk through the setup before you start: version control, testing, licensing and sharing.</p>
+  </div>
+</div>
+```
 
 ## Get in touch
 
-Contact details will follow here. In the meantime, you can
+Contact details will follow here. For a CODECHECK, see the
+[CODECHECK page](codecheck/index.qmd). You can also
 [open an issue](https://github.com/rsm-courses/rsm-courses.github.io/issues)
 on this site's repository.

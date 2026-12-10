@@ -1,0 +1,80 @@
+---
+title: "CODECHECK"
+subtitle: "An independent check that the code behind your paper reproduces your results."
+---
+
+## What is a CODECHECK?
+
+In a CODECHECK, a codechecker takes your code and data and runs them again,
+independently of you. They check whether the outputs you reported, such as
+figures, tables or numbers in your paper, come out again. Along the way they
+note what made it harder to run your code, and often help fix it.
+
+CODECHECK is an international initiative for reproducible research. You can
+read more about the approach at [codecheck.org.uk](https://codecheck.org.uk).
+
+## What you get
+
+- **A CODECHECK certificate**, free of charge. It describes what was checked
+  and what was reproduced, and links to your code as it is after the check,
+  including any fixes made along the way.
+- **Code that others can run.** Missing packages, hard-coded file paths and
+  undocumented steps tend to surface during a check, so your code is easier
+  to reuse afterwards.
+- **Something to point to.** You can mention the certificate in your paper,
+  in a response to reviewers, or on your CV.
+
+## How it works
+
+1. **You request a check** and share where your code and data are.
+2. **You tell us which outputs to check.** Each figure, table or result you
+   list counts as one output. You decide what matters most.
+3. **A codechecker reruns your code.** They may contact you with questions
+   while they work.
+4. **You receive the certificate.** A check can end with all, some or none of
+   your outputs reproduced. Each of those is a normal outcome, and all of
+   them give you a certificate.
+
+There is no time limit: a check takes as long as it needs.
+
+## What to prepare
+
+- Your code in a repository, for example on GitHub or GitLab.
+- The data, or a way for the codechecker to get access to it.
+- A short list of the outputs you want checked.
+- Instructions to run the code, such as a README with the steps and the
+  software versions you used.
+
+::: {.callout-tip}
+## Not sure your code is ready?
+That's fine. Finding out what is missing is part of the check. The
+[Code Security course](/courses/code-security/index.qmd) helps you make
+sure no patient data or passwords end up in a shared repository.
+:::
+
+## Your check is part of a study
+
+::: {.callout-note appearance="simple"}
+CODECHECKs at Amsterdam UMC currently take part in a research study by
+Amsterdam UMC and TU Delft: *Advancing reproducible research by assessing
+core software quality indicators in CODECHECK*. It looks at which obstacles
+make research code hard to reproduce, to improve training and guidance.
+
+- **No extra work for you.** There are no forms to fill in or sign.
+- **No personal data about you is collected.** The codechecker records the
+  obstacles they ran into, the time spent, how many outputs were reproduced,
+  and links to your code before and after the check.
+- **You can say no.** Tell your codechecker and your check goes ahead as
+  usual, without being included in the study. You don't need to give a
+  reason.
+
+More about the study: [ros-codechecks.github.io](https://ros-codechecks.github.io).
+The study is funded by Open Science NL, part of the Dutch Research Council
+(NWO), through the Research on Open Science programme (file number
+110.110.017).
+:::
+
+## Request a CODECHECK
+
+Email [rdm@amsterdamumc.nl](mailto:rdm@amsterdamumc.nl) with a link to your
+code and the outputs you would like checked. Questions are welcome too.

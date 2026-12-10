@@ -49,7 +49,7 @@ or join one of our courses.
 <div class="faq-grid">
   <a class="faq" href="guides/licensing/index.html">Which license should I use for my code? <i class="bi bi-arrow-right"></i></a>
   <a class="faq" href="courses/code-security/index.html">How do I keep patient data and passwords out of my repository? <i class="bi bi-arrow-right"></i></a>
-  <a class="faq" href="support/index.html">Can someone look at my code before I publish it? <i class="bi bi-arrow-right"></i></a>
+  <a class="faq" href="support/codecheck/index.html">Can someone check that my code reproduces my results? <i class="bi bi-arrow-right"></i></a>
   <a class="faq" href="agenda/index.html">When is the next R or Python course? <i class="bi bi-arrow-right"></i></a>
 </div>
 ```

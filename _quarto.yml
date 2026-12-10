@@ -35,7 +35,12 @@ website:
           - text: Self-guided materials
             href: materials/index.qmd
       - text: Support
-        href: support/index.qmd
+        menu:
+          - text: All support
+            href: support/index.qmd
+          - text: "---"
+          - text: CODECHECK
+            href: support/codecheck/index.qmd
       - text: About
         href: about.qmd
     right:
