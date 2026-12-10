@@ -1,0 +1,30 @@
+---
+title: "Support"
+subtitle: "Stuck on something, or want a second pair of eyes? The Research Software Management team can help."
+---
+
+## What we can help with
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+### Code review
+A light-touch review of your code or repository: structure, documentation,
+reproducibility and security.
+:::
+::: {.g-col-12 .g-col-md-4}
+### CODECHECK
+An independent check that the code behind your paper reproduces its results,
+in collaboration with [CODECHECK](https://codecheck.org.uk).
+:::
+::: {.g-col-12 .g-col-md-4}
+### Brainstorms
+Planning a new tool or pipeline? Talk through the setup before you start:
+version control, testing, licensing and sharing.
+:::
+:::
+
+## Get in touch
+
+Contact details will follow here. In the meantime, you can
+[open an issue](https://github.com/rsm-courses/rsm-courses.github.io/issues)
+on this site's repository.

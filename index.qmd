@@ -13,23 +13,48 @@ listing:
 ---
 
 ::: {.hero}
-# Learn to build better research software
+# Software development at Amsterdam UMC
 
-Courses and self-guided materials from the Research Software Management team
-at Amsterdam UMC. Join a scheduled session or work through a lesson at your
-own pace.
+Guidance, support and training for everyone who writes code for research.
+Find out which license to use, how to keep your code safe and reproducible,
+or join one of our courses.
 
-[Browse courses](courses/index.qmd){.btn .btn-tulip}
-[See the agenda](agenda/index.qmd){.btn .btn-outline-light}
+[Choose a license](guides/licensing/index.qmd){.btn .btn-tulip}
+[Browse the guides](guides/index.qmd){.btn .btn-outline-light}
 :::
 
-## Course catalogue
+```{=html}
+<div class="entry-grid">
+  <a class="entry-card" href="guides/index.html">
+    <span class="topic-icon"><i class="bi bi-compass"></i></span>
+    <h3>Guides</h3>
+    <p>Quick answers on licensing, version control, citation, security and more.</p>
+  </a>
+  <a class="entry-card" href="support/index.html">
+    <span class="topic-icon"><i class="bi bi-chat-dots"></i></span>
+    <h3>Support</h3>
+    <p>Code review, CODECHECK and brainstorms with the Research Software Management team.</p>
+  </a>
+  <a class="entry-card" href="courses/index.html">
+    <span class="topic-icon"><i class="bi bi-mortarboard"></i></span>
+    <h3>Courses</h3>
+    <p>Scheduled workshops in R and Python, and self-guided courses you can start any time.</p>
+  </a>
+</div>
+```
+
+## Common questions
+
+```{=html}
+<div class="faq-grid">
+  <a class="faq" href="guides/licensing/index.html">Which license should I use for my code? <i class="bi bi-arrow-right"></i></a>
+  <a class="faq" href="courses/code-security/index.html">How do I keep patient data and passwords out of my repository? <i class="bi bi-arrow-right"></i></a>
+  <a class="faq" href="support/index.html">Can someone look at my code before I publish it? <i class="bi bi-arrow-right"></i></a>
+  <a class="faq" href="agenda/index.html">When is the next R or Python course? <i class="bi bi-arrow-right"></i></a>
+</div>
+```
+
+## Courses
 
 ::: {#course-catalogue}
 :::
-
-## Learn on your own
-
-Prefer to learn at your own pace? The [self-guided materials](materials/index.qmd)
-collect lessons with exercises and worked solutions that you can go through
-whenever it suits you.

@@ -1,10 +1,12 @@
 project:
   type: website
   output-dir: _site
+  resources:
+    - assets/license-chooser.js
 
 website:
   title: "RSM Courses"
-  description: "Course offerings and self-guided teaching materials from the Research Software Management team."
+  description: "Guidance, support and training for researchers who write software at Amsterdam UMC."
   site-url: "https://rsm-courses.github.io"
   repo-url: "https://github.com/rsm-courses/rsm-courses.github.io"
   repo-actions: [edit, issue]
@@ -15,12 +17,25 @@ website:
     type: overlay
   navbar:
     left:
+      - text: Guides
+        menu:
+          - text: All guides
+            href: guides/index.qmd
+          - text: "---"
+          - text: Choose a license
+            href: guides/licensing/index.qmd
+          - text: Code security
+            href: courses/code-security/index.qmd
       - text: Courses
-        href: courses/index.qmd
-      - text: Agenda
-        href: agenda/index.qmd
-      - text: Materials
-        href: materials/index.qmd
+        menu:
+          - text: All courses
+            href: courses/index.qmd
+          - text: Agenda
+            href: agenda/index.qmd
+          - text: Self-guided materials
+            href: materials/index.qmd
+      - text: Support
+        href: support/index.qmd
       - text: About
         href: about.qmd
     right:

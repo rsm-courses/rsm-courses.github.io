@@ -2,15 +2,19 @@
 title: "About"
 ---
 
-This site collects the courses and self-guided teaching materials offered by
-the Research Software Management (RSM) team at Amsterdam UMC.
+This site is a starting point for everyone who writes software for research
+at Amsterdam UMC. It is maintained by the Research Software Management (RSM)
+team and is a work in progress.
 
-## Our courses
+## What you'll find here
 
-We run Carpentry-based introductions to R and Python together with VU, UvA and
-HvA, and develop new courses on topics such as code security and
-reproducibility. See the [course catalogue](courses/index.qmd) and the
-[agenda](agenda/index.qmd) for what is coming up.
+- **Guides** with practical answers to common questions, such as which
+  license to use or how to keep sensitive data out of your code.
+- **Support** from the RSM team: code review, CODECHECK and brainstorms.
+- **Courses**: Carpentry-based introductions to R and Python, run together
+  with VU, UvA and HvA, and self-guided courses on topics such as code
+  security and reproducibility. See the [agenda](agenda/index.qmd) for
+  upcoming sessions.
 
 ## Contributing
 

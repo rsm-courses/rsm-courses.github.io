@@ -1,0 +1,47 @@
+---
+title: "Guides"
+subtitle: "Practical answers to common questions about writing software at Amsterdam UMC."
+page-layout: full
+toc: false
+---
+
+```{=html}
+<div class="topic-grid">
+  <a class="topic-card" href="licensing/index.html">
+    <span class="topic-icon"><i class="bi bi-signpost-split"></i></span>
+    <h3>Licensing</h3>
+    <p>Which license fits your code, data or documentation? Find out with the interactive license chooser.</p>
+    <span class="pill pill-status">Interactive</span>
+  </a>
+  <a class="topic-card" href="../courses/code-security/index.html">
+    <span class="topic-icon"><i class="bi bi-shield-lock"></i></span>
+    <h3>Security</h3>
+    <p>Keep patient data, passwords and keys out of your code and your git history.</p>
+    <span class="pill">Self-guided course</span>
+  </a>
+  <div class="topic-card soon">
+    <span class="topic-icon"><i class="bi bi-git"></i></span>
+    <h3>Version control</h3>
+    <p>Where to keep your code, and how to get started with git and GitHub or GitLab.</p>
+    <span class="pill">Coming soon</span>
+  </div>
+  <div class="topic-card soon">
+    <span class="topic-icon"><i class="bi bi-quote"></i></span>
+    <h3>Citation</h3>
+    <p>Make your software citable with a CITATION.cff file and a DOI.</p>
+    <span class="pill">Coming soon</span>
+  </div>
+  <a class="topic-card" href="../courses/reproducibility/index.html">
+    <span class="topic-icon"><i class="bi bi-arrow-repeat"></i></span>
+    <h3>Reproducibility</h3>
+    <p>Make analyses that others, and future you, can run again and get the same results.</p>
+    <span class="pill">Course in development</span>
+  </a>
+  <div class="topic-card soon">
+    <span class="topic-icon"><i class="bi bi-braces"></i></span>
+    <h3>Code style</h3>
+    <p>Readable, consistent code with style guides, linters and formatters for R and Python.</p>
+    <span class="pill">Coming soon</span>
+  </div>
+</div>
+```

@@ -1,0 +1,40 @@
+---
+title: "Choose a license"
+subtitle: "Answer a few questions to find a suitable license for your code, data or documentation."
+toc: false
+include-after-body:
+  text: '<script src="/assets/license-chooser.js"></script>'
+---
+
+::: {.callout-important}
+## Guidance, not legal advice
+This tool gives a starting point based on common practice in open research
+software. It does not replace your institution's policies. For questions about
+intellectual property, commercialisation or agreements with companies, contact
+your technology transfer office.
+:::
+
+```{=html}
+<div id="license-chooser" class="license-chooser" aria-live="polite">
+  <noscript>This tool needs JavaScript. You can also use <a href="https://choosealicense.com">choosealicense.com</a>.</noscript>
+</div>
+```
+
+## Why license your work?
+
+Without a license, the default is "all rights reserved": others may look at
+your public code but may not legally reuse, change or share it. A license
+tells people what they may do, and makes your work citable and reusable.
+
+## Code, data and documentation
+
+Licenses are written for a type of work. Software licenses such as MIT or the
+GPL fit code; Creative Commons licenses such as CC BY fit text, figures and
+data. A single repository often has a software license for the code and a
+Creative Commons license for its documentation.
+
+## Further reading
+
+- [choosealicense.com](https://choosealicense.com): plain-language overview of open source licenses
+- [The Turing Way on licensing](https://book.the-turing-way.org/reproducible-research/licensing): licensing in a research context
+- [SPDX license list](https://spdx.org/licenses/): official short identifiers to use in metadata
