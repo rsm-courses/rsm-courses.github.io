@@ -6,6 +6,7 @@ project:
 
 website:
   title: "RSM Courses"
+  favicon: assets/logo.svg
   description: "Guidance, support and training for researchers who write software at Amsterdam UMC."
   site-url: "https://rsm-courses.github.io"
   repo-url: "https://github.com/rsm-courses/rsm-courses.github.io"
@@ -16,6 +17,8 @@ website:
     location: navbar
     type: overlay
   navbar:
+    logo: assets/logo.svg
+    logo-alt: "RSM"
     left:
       - text: Guides
         menu:
@@ -59,8 +62,43 @@ website:
         - courses/code-security/sharing.qmd
         - courses/code-security/incident-response.qmd
   page-footer:
-    left: "Research Software Management · Amsterdam UMC"
-    right: "Built with [Quarto](https://quarto.org)"
+    left: |
+      ```{=html}
+      <div class="footer-cols">
+        <div>
+          <div class="footer-brand">RSM Courses</div>
+          <p>Guidance, support and training for everyone who writes software for research at Amsterdam UMC.</p>
+        </div>
+        <div>
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/index.html">All guides</a></li>
+            <li><a href="/guides/licensing/index.html">Choose a license</a></li>
+            <li><a href="/courses/code-security/index.html">Code security</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="/support/index.html">All support</a></li>
+            <li><a href="/support/codecheck/index.html">CODECHECK</a></li>
+            <li><a href="https://amsterdamumc.service-now.com/esc?id=sc_cat_item&sys_id=6edc44311bea4110f2ae6313604bcbc4">Make a request</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Courses</h4>
+          <ul>
+            <li><a href="/courses/index.html">All courses</a></li>
+            <li><a href="/agenda/index.html">Agenda</a></li>
+            <li><a href="/materials/index.html">Self-guided materials</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Research Software Management · Amsterdam UMC</span>
+        <span><a href="/about.html">About</a> · <a href="https://github.com/rsm-courses/rsm-courses.github.io">Source on GitHub</a> · Built with <a href="https://quarto.org">Quarto</a></span>
+      </div>
+      ```
 
 format:
   html:
@@ -69,6 +107,7 @@ format:
     css: assets/styles.css
     toc: true
     toc-title: "On this page"
+    title-block-banner: true
     include-after-body: assets/sessions.html
     lang: en
 

@@ -17,13 +17,17 @@ $body-color: #1F2D30;
 $link-color: $amc-teal;
 $headings-color: $amc-petrol;
 $font-family-sans-serif: "Source Sans 3", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$headings-font-family: "Plus Jakarta Sans", "Source Sans 3", "Segoe UI", sans-serif;
 $headings-font-weight: 700;
+$font-size-root: 17px;
 
-$navbar-bg: $amc-petrol;
-$navbar-fg: #FFFFFF;
-$navbar-hl: $amc-tulip;
-$footer-bg: $amc-mist;
-$footer-fg: $amc-petrol;
+$navbar-bg: #FFFFFF;
+$navbar-fg: $amc-petrol;
+$navbar-hl: $amc-teal;
+$footer-bg: $amc-petrol;
+$footer-fg: #D5E3E4;
+$border-radius: 0.75rem;
+$border-radius-lg: 1rem;
 
 $callout-color-note: $amc-teal;
 $callout-color-tip: $amc-teal;
@@ -33,63 +37,381 @@ $code-color: $amc-petrol;
 
 /*-- scss:rules --*/
 
-@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap");
 
+// ---------- Base typography ----------
+h1, h2, h3, h4, .h1, .h2, .h3 {
+  letter-spacing: -0.015em;
+}
+
+main > section:first-of-type > h2:first-child, main > h2:first-of-type { margin-top: 0.5rem; }
+
+h2 {
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+  margin-top: 2.5rem;
+  font-size: 1.65rem;
+}
+
+h2::before {
+  content: "";
+  display: block;
+  width: 2.25rem;
+  height: 4px;
+  border-radius: 2px;
+  background: $amc-tulip;
+  margin-bottom: 0.6rem;
+}
+
+h3 { font-size: 1.2rem; }
+
+// No accent bar on headings inside cards, callouts and custom blocks
+.callout h2::before, .hero h2::before, .card h2::before,
+.quarto-title h1::before, .band-plain h2::before,
+#TOC h2::before, #toc-title::before, .sidebar h2::before { display: none; }
+
+// ---------- Navbar ----------
 .navbar {
-  border-bottom: 4px solid $amc-tulip;
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  box-shadow: 0 1px 0 rgba(0, 55, 63, 0.08), 0 4px 18px rgba(0, 55, 63, 0.05);
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
 }
 
 .navbar-brand .navbar-title {
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-family: $headings-font-family;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: $amc-petrol;
+}
+
+.navbar-logo {
+  max-height: 30px;
+  margin-right: 0.35rem;
+}
+
+.navbar-nav .nav-link {
+  font-weight: 600;
+  position: relative;
+}
+
+@media (min-width: 992px) {
+  .navbar-nav .nav-link.active::after {
+    content: "";
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: -0.55rem;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: $amc-tulip;
+  }
+}
+
+.dropdown-menu {
+  border: 1px solid #DCE7E8;
+  border-radius: 0.75rem;
+  box-shadow: 0 12px 32px rgba(0, 55, 63, 0.12);
+  padding: 0.4rem;
+
+  .dropdown-item {
+    border-radius: 0.5rem;
+    padding: 0.45rem 0.75rem;
+  }
+
+  .dropdown-item:hover { background: $amc-mist; }
+}
+
+// ---------- Page banner (inner pages) ----------
+.quarto-title-banner {
+  background: linear-gradient(120deg, $amc-petrol 0%, #00505A 60%, $amc-teal 130%) !important;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  padding: 3rem 0 2.6rem !important;
+  margin-bottom: 0.5rem;
+
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  &::before {
+    width: 340px; height: 340px;
+    right: -90px; top: -150px;
+    background: radial-gradient(circle at 30% 30%, rgba($amc-tulip, 0.95), rgba($amc-tulip, 0.55));
+  }
+
+  &::after {
+    width: 240px; height: 240px;
+    right: 170px; bottom: -170px;
+    border: 36px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .quarto-title .title {
+    color: #fff;
+    font-size: 2.6rem;
+    font-weight: 800;
+    position: relative;
+    z-index: 1;
+  }
+
+  .quarto-title .subtitle, .description {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.2rem;
+    max-width: 44rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .quarto-title-meta-heading, .quarto-title-meta-contents { color: rgba(255,255,255,.8); }
+}
+
+@media (max-width: 767px) {
+  .quarto-title-banner {
+    padding: 2rem 0 1.8rem !important;
+    &::before { width: 180px; height: 180px; right: -70px; top: -80px; }
+    &::after { display: none; }
+    .quarto-title .title { font-size: 2rem; }
+  }
+}
+
+// ---------- Footer ----------
+.nav-footer {
+  background: $amc-petrol;
+  color: #D5E3E4;
+  border-top: 4px solid $amc-tulip;
+  padding: 2.5rem 1.5rem 1.5rem;
+  align-items: flex-start;
+  min-height: auto;
+
+  a { color: #fff; }
+  a:hover { color: $amc-tulip; }
+}
+
+.nav-footer-left { flex: 1 1 100%; text-align: left; }
+.nav-footer-center, .nav-footer-right { display: none; }
+
+.footer-cols {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(3, 1fr);
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-size: 0.95rem;
+
+  h4 {
+    color: #fff;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0 0 0.75rem;
+  }
+
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { margin-bottom: 0.4rem; }
+  a { text-decoration: none; color: #D5E3E4; }
+  a:hover { color: #fff; text-decoration: underline; }
+
+  .footer-brand {
+    font-family: $headings-font-family;
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+
+  p { margin: 0 0 0.5rem; color: #B8CDD0; max-width: 22rem; }
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 2rem auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.85rem;
+  color: #9DB7BB;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  a { color: #D5E3E4; }
+}
+
+@media (max-width: 767px) {
+  .footer-cols { grid-template-columns: 1fr 1fr; }
+  .footer-cols > div:first-child { grid-column: 1 / -1; }
+}
+
+// ---------- Full-width bands on the home page ----------
+.band {
+  padding: 3rem 0 2.5rem;
+  margin: 2.5rem calc(50% - 50vw);
+
+  &.band-mist { background: $amc-mist; }
+
+  > .band-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  h2:first-child { margin-top: 0; }
+}
+
+.section-lead {
+  color: #4A5C60;
+  font-size: 1.1rem;
+  margin: -0.25rem 0 1.5rem;
+  max-width: 40rem;
+}
+
+// ---------- Callouts ----------
+.callout {
+  border-radius: 0.75rem !important;
+  border: 1px solid #DCE7E8 !important;
+  border-left-width: 5px !important;
+  box-shadow: 0 2px 10px rgba(0, 55, 63, 0.04);
+  overflow: hidden;
+}
+
+// ---------- Step timeline ----------
+.steps ol {
+  list-style: none;
+  counter-reset: step;
+  padding-left: 0;
+  margin: 1.5rem 0;
+  position: relative;
+
+  li {
+    counter-increment: step;
+    position: relative;
+    padding: 0 0 1.6rem 3.75rem;
+    min-height: 2.6rem;
+
+    &::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: -0.15rem;
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 50%;
+      background: $amc-petrol;
+      color: #fff;
+      font-family: $headings-font-family;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 5px $amc-mist;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: calc(1.3rem - 1px);
+      top: 2.6rem;
+      bottom: 0.1rem;
+      width: 2px;
+      background: linear-gradient($amc-teal, rgba($amc-teal, 0.15));
+    }
+
+    &:last-child::after { display: none; }
+    &:last-child::before { background: $amc-tulip; color: $amc-petrol; }
+
+    strong:first-child {
+      display: block;
+      font-family: $headings-font-family;
+      color: $amc-petrol;
+      font-size: 1.08rem;
+      margin-bottom: 0.15rem;
+    }
+  }
+}
+
+// ---------- Check list (what you get / prepare) ----------
+.checklist ul {
+  list-style: none;
+  padding-left: 0;
+
+  li {
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 0.6rem;
+
+    &::before {
+      content: "\F26E";
+      font-family: "bootstrap-icons";
+      position: absolute;
+      left: 0;
+      top: 0.05rem;
+      color: $amc-teal;
+      font-size: 1.15rem;
+    }
+  }
 }
 
 // Hero on the landing page
 .hero {
-  background: $amc-petrol;
+  background:
+    radial-gradient(circle at 85% 15%, rgba($amc-tulip, 0.9) 0, rgba($amc-tulip, 0.9) 120px, transparent 121px),
+    radial-gradient(circle at 100% 100%, rgba($amc-teal, 0.55) 0, transparent 55%),
+    linear-gradient(125deg, $amc-petrol 0%, #00474F 55%, #006A72 100%);
   color: #fff;
-  border-radius: 0.75rem;
-  padding: 2.5rem 2rem;
-  margin: 1rem 0 2.5rem;
+  border-radius: 1.25rem;
+  padding: 3.5rem 3rem 3rem;
+  margin: 1.5rem 0 1rem;
   position: relative;
   overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 55, 63, 0.22);
 
   &::after {
     content: "";
     position: absolute;
-    right: -60px;
-    top: -60px;
-    width: 220px;
-    height: 220px;
+    right: 60px;
+    bottom: -120px;
+    width: 260px;
+    height: 260px;
     border-radius: 50%;
-    background: $amc-tulip;
-    opacity: 0.9;
+    border: 40px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .hero-kicker {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $amc-petrol;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 999px;
+    padding: 0.25rem 0.8rem;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
   }
 
   h1 {
     color: #fff;
     margin-top: 0;
-    font-size: 2.4rem;
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.08;
+    max-width: 40rem;
     position: relative;
     z-index: 1;
-  }
-
-  @media (max-width: 576px) {
-    padding: 2rem 1.25rem;
-
-    &::after {
-      width: 110px;
-      height: 110px;
-      right: -45px;
-      top: -45px;
-    }
-
-    h1 { font-size: 1.9rem; }
   }
 
   p {
     font-size: 1.2rem;
     max-width: 38rem;
+    color: rgba(255, 255, 255, 0.88);
     position: relative;
     z-index: 1;
   }
@@ -97,6 +419,9 @@ $code-color: $amc-petrol;
   .btn {
     margin-right: 0.5rem;
     margin-top: 0.5rem;
+    padding: 0.65rem 1.3rem;
+    border-radius: 999px;
+    font-weight: 700;
     position: relative;
     z-index: 1;
   }
@@ -105,11 +430,49 @@ $code-color: $amc-petrol;
     background: $amc-tulip;
     border-color: $amc-tulip;
     color: $amc-petrol;
-    font-weight: 600;
+    box-shadow: 0 6px 18px rgba($amc-tulip, 0.35);
   }
 
-  .btn-outline-light:hover {
-    color: $amc-petrol;
+  .btn-tulip:hover { background: lighten($amc-tulip, 6%); }
+  .btn-outline-light:hover { color: $amc-petrol; }
+
+  .hero-links, .hero-links p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    position: relative;
+    z-index: 1;
+    font-size: 0.95rem;
+    margin: 0;
+  }
+
+  .hero-links {
+    margin-top: 1.75rem;
+  }
+
+  .hero-links {
+
+    span { color: rgba(255, 255, 255, 0.7); margin-right: 0.25rem; align-self: center; }
+
+    a {
+      color: #fff;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 0.2rem 0.8rem;
+    }
+
+    a:hover { background: rgba(255, 255, 255, 0.2); }
+  }
+
+  @media (max-width: 576px) {
+    padding: 2.25rem 1.4rem;
+    background:
+      radial-gradient(circle at 100% 0%, rgba($amc-tulip, 0.9) 0, rgba($amc-tulip, 0.9) 70px, transparent 71px),
+      linear-gradient(125deg, $amc-petrol 0%, #006A72 100%);
+    h1 { font-size: 2.1rem; }
+    &::after { display: none; }
   }
 }
 
@@ -123,11 +486,12 @@ $code-color: $amc-petrol;
 .course-card {
   display: flex;
   flex-direction: column;
-  border: 1px solid #D5E3E4;
-  border-top: 6px solid $amc-teal;
-  border-radius: 0.6rem;
-  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid #DCE7E8;
+  border-top: 5px solid $amc-teal;
+  border-radius: 1rem;
+  padding: 1.4rem 1.4rem 1.1rem;
   background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 55, 63, 0.05), 0 6px 20px rgba(0, 55, 63, 0.05);
   color: $body-color;
   text-decoration: none;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -192,10 +556,11 @@ $code-color: $amc-petrol;
 .course-facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem;
-  background: $amc-mist;
-  border-left: 6px solid $amc-teal;
-  border-radius: 0.4rem;
+  gap: 1.5rem 2.25rem;
+  background: #fff;
+  border: 1px solid #DCE7E8;
+  box-shadow: 0 6px 20px rgba(0, 55, 63, 0.06);
+  border-radius: 1rem;
   padding: 1rem 1.25rem;
   margin-bottom: 2rem;
 
@@ -271,6 +636,8 @@ $code-color: $amc-petrol;
 }
 
 // Entry tiles and topic cards (home, guides)
+.entry-grid { margin-top: 1.75rem; }
+
 .entry-grid, .topic-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
@@ -280,9 +647,10 @@ $code-color: $amc-petrol;
 
 .entry-card, .topic-card {
   display: block;
-  border: 1px solid #D5E3E4;
-  border-radius: 0.6rem;
-  padding: 1.25rem;
+  border: 1px solid #DCE7E8;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 1px 2px rgba(0, 55, 63, 0.05), 0 6px 20px rgba(0, 55, 63, 0.05);
   background: #fff;
   color: $body-color;
   text-decoration: none;
@@ -308,20 +676,33 @@ a.entry-card:hover, a.topic-card:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.6rem;
-  height: 2.6rem;
-  border-radius: 0.6rem;
-  background: $amc-teal;
-  color: #fff;
-  font-size: 1.3rem;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.85rem;
+  background: rgba($amc-teal, 0.12);
+  color: $amc-teal;
+  font-size: 1.45rem;
 }
 
-.entry-card .topic-icon { background: $amc-petrol; }
+.entry-card .topic-icon { background: $amc-petrol; color: #fff; }
+.entry-card:nth-child(2) .topic-icon { background: $amc-teal; }
+.entry-card:nth-child(3) .topic-icon { background: $amc-tulip; color: $amc-petrol; }
+
+.entry-card .entry-more {
+  font-weight: 700;
+  color: $amc-teal;
+  font-size: 0.95rem;
+}
+
+a.entry-card:hover .entry-more i { transform: translateX(4px); }
+.entry-more i { display: inline-block; transition: transform 0.15s ease; }
 
 .faq-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
+
+  @media (max-width: 767px) { grid-template-columns: 1fr; }
   margin-bottom: 2rem;
 }
 
@@ -330,15 +711,16 @@ a.entry-card:hover, a.topic-card:hover {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  padding: 0.9rem 1.1rem;
-  border-radius: 0.5rem;
-  background: $amc-mist;
+  padding: 1rem 1.2rem;
+  border-radius: 0.85rem;
+  background: #fff;
+  border: 1px solid #DCE7E8;
   color: $amc-petrol;
   font-weight: 600;
   text-decoration: none;
 
   i { color: $amc-tulip; transition: transform 0.15s ease; }
-  &:hover { color: $amc-petrol; background: darken($amc-mist, 4%); }
+  &:hover { color: $amc-petrol; border-color: $amc-teal; box-shadow: 0 6px 18px rgba(0, 55, 63, 0.08); }
   &:hover i { transform: translateX(4px); }
 }
 
@@ -373,9 +755,9 @@ a.entry-card:hover, a.topic-card:hover {
 }
 
 .lc-card {
-  border: 1px solid #D5E3E4;
-  border-top: 6px solid $amc-teal;
-  border-radius: 0.6rem;
+  border: 1px solid #DCE7E8;
+  border-top: 5px solid $amc-teal;
+  border-radius: 1rem;
   padding: 1.5rem;
   background: #fff;
   box-shadow: 0 4px 16px rgba(0, 55, 63, 0.06);

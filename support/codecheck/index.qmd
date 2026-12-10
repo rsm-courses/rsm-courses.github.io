@@ -18,6 +18,7 @@ read more about the approach at [codecheck.org.uk](https://codecheck.org.uk).
 
 ## What you get
 
+::: {.checklist}
 - **A CODECHECK certificate**, free of charge. It is public and citable,
   published on Zenodo and listed in the
   [CODECHECK Register](https://codecheck.org.uk/register/). It describes what
@@ -29,10 +30,12 @@ read more about the approach at [codecheck.org.uk](https://codecheck.org.uk).
   to reuse afterwards.
 - **Something to point to.** You can mention the certificate in your paper,
   in a response to reviewers, or on your CV.
+:::
 
 ## How it works
 
-1. **You request a check** and share where your code and data are.
+::: {.steps}
+1. **You request a check.** You share where your code and data are.
 2. **You tell us which outputs to check.** Each figure, table or result you
    list counts as one output. You decide what matters most.
 3. **A codechecker reruns your code.** They may contact you with questions
@@ -40,16 +43,19 @@ read more about the approach at [codecheck.org.uk](https://codecheck.org.uk).
 4. **You receive the certificate.** A check can end with all, some or none of
    your outputs reproduced. Each of those is a normal outcome, and all of
    them give you a certificate.
+:::
 
 There is no time limit: a check takes as long as it needs.
 
 ## What to prepare
 
+::: {.checklist}
 - Your code in a repository, for example on GitHub or GitLab.
 - The data, or a way for the codechecker to get access to it.
 - A short list of the outputs you want checked.
 - Instructions to run the code, such as a README with the steps and the
   software versions you used.
+:::
 
 ::: {.callout-tip}
 ## Not sure your code is ready?

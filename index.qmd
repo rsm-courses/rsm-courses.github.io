@@ -13,6 +13,8 @@ listing:
 ---
 
 ::: {.hero}
+[Research Software Management]{.hero-kicker}
+
 # Software development at Amsterdam UMC
 
 Guidance, support and training for everyone who writes code for research.
@@ -21,6 +23,13 @@ or join one of our courses.
 
 [Choose a license](guides/licensing/index.qmd){.btn .btn-tulip}
 [Browse the guides](guides/index.qmd){.btn .btn-outline-light}
+
+::: {.hero-links}
+[Popular:]{}
+[CODECHECK](support/codecheck/index.qmd)
+[Code security](courses/code-security/index.qmd)
+[Agenda](agenda/index.qmd)
+:::
 :::
 
 ```{=html}
@@ -29,21 +38,28 @@ or join one of our courses.
     <span class="topic-icon"><i class="bi bi-compass"></i></span>
     <h3>Guides</h3>
     <p>Quick answers on licensing, version control, citation, security and more.</p>
+    <span class="entry-more">Browse guides <i class="bi bi-arrow-right"></i></span>
   </a>
   <a class="entry-card" href="support/index.html">
     <span class="topic-icon"><i class="bi bi-chat-dots"></i></span>
     <h3>Support</h3>
     <p>Code review, CODECHECK and brainstorms with the Research Software Management team.</p>
+    <span class="entry-more">Get support <i class="bi bi-arrow-right"></i></span>
   </a>
   <a class="entry-card" href="courses/index.html">
     <span class="topic-icon"><i class="bi bi-mortarboard"></i></span>
     <h3>Courses</h3>
     <p>Scheduled workshops in R and Python, and self-guided courses you can start any time.</p>
+    <span class="entry-more">See courses <i class="bi bi-arrow-right"></i></span>
   </a>
 </div>
 ```
 
+:::: {.band .band-mist}
+::: {.band-inner}
 ## Common questions
+
+[Start with the question you have. Each one leads to a guide or a service.]{.section-lead}
 
 ```{=html}
 <div class="faq-grid">
@@ -53,8 +69,12 @@ or join one of our courses.
   <a class="faq" href="agenda/index.html">When is the next R or Python course? <i class="bi bi-arrow-right"></i></a>
 </div>
 ```
+:::
+::::
 
 ## Courses
+
+[Carpentry workshops with VU, UvA and HvA, and self-guided courses you can start any time.]{.section-lead}
 
 ::: {#course-catalogue}
 :::
