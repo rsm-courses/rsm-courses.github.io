@@ -31,7 +31,7 @@ toc: false
 All support is requested through ServiceNow. Make a request and select
 **Research Software Management**. You need to be logged in to the intranet.
 
-[Make a request in ServiceNow](https://amsterdamumc.service-now.com/esc?id=kb_article&sysparm_article=KB0024283){.btn .btn-primary}
+[Make a request in ServiceNow](https://amsterdamumc.service-now.com/esc?id=sc_cat_item&sys_id=6edc44311bea4110f2ae6313604bcbc4){.btn .btn-primary}
 
 Have a question first, or not at Amsterdam UMC? Email
 [rdm@amsterdamumc.nl](mailto:rdm@amsterdamumc.nl).
