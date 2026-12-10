@@ -10,14 +10,20 @@ independently of you. They check whether the outputs you reported, such as
 figures, tables or numbers in your paper, come out again. Along the way they
 note what made it harder to run your code, and often help fix it.
 
+A CODECHECK doesn't judge the science or review your code style. It confirms
+that the computation works.
+
 CODECHECK is an international initiative for reproducible research. You can
 read more about the approach at [codecheck.org.uk](https://codecheck.org.uk).
 
 ## What you get
 
-- **A CODECHECK certificate**, free of charge. It describes what was checked
-  and what was reproduced, and links to your code as it is after the check,
-  including any fixes made along the way.
+- **A CODECHECK certificate**, free of charge. It is public and citable,
+  published on Zenodo and listed in the
+  [CODECHECK Register](https://codecheck.org.uk/register/). It describes what
+  was checked and what was reproduced, and links to your code as it is after
+  the check, including any fixes made along the way.
+- **A badge for your repository** that shows the code has been checked.
 - **Code that others can run.** Missing packages, hard-coded file paths and
   undocumented steps tend to surface during a check, so your code is easier
   to reuse afterwards.
@@ -76,5 +82,11 @@ The study is funded by Open Science NL, part of the Dutch Research Council
 
 ## Request a CODECHECK
 
-Email [rdm@amsterdamumc.nl](mailto:rdm@amsterdamumc.nl) with a link to your
-code and the outputs you would like checked. Questions are welcome too.
+Researchers at Amsterdam UMC request a check through ServiceNow: make a
+request and select **Research Software Management**. You need to be logged in
+to the intranet.
+
+[Request through the service portal](https://amsterdamumc.service-now.com/esc?id=kb_article&sysparm_article=KB0024283){.btn .btn-primary}
+
+Not at Amsterdam UMC, or have a question first? Email
+[rdm@amsterdamumc.nl](mailto:rdm@amsterdamumc.nl).

@@ -26,9 +26,12 @@ toc: false
 </div>
 ```
 
-## Get in touch
+## How to ask for help
 
-Contact details will follow here. For a CODECHECK, see the
-[CODECHECK page](codecheck/index.qmd). You can also
-[open an issue](https://github.com/rsm-courses/rsm-courses.github.io/issues)
-on this site's repository.
+All support is requested through ServiceNow. Make a request and select
+**Research Software Management**. You need to be logged in to the intranet.
+
+[Make a request in ServiceNow](https://amsterdamumc.service-now.com/esc?id=kb_article&sysparm_article=KB0024283){.btn .btn-primary}
+
+Have a question first, or not at Amsterdam UMC? Email
+[rdm@amsterdamumc.nl](mailto:rdm@amsterdamumc.nl).
