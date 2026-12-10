@@ -1,0 +1,26 @@
+```{=html}
+<div class="course-grid list">
+<% for (const item of items) {
+     const status = item.status || "";
+     const statusClass = status.toLowerCase().replace(/\s+/g, "-");
+%>
+  <a class="course-card status-<%= statusClass %>" href="<%- item.path %>" <%= metadataAttrs(item) %>>
+    <h3 class="listing-title"><%= item.title %></h3>
+    <div class="course-meta">
+      <% if (status) { %><span class="pill pill-status <%= statusClass %>"><%= status %></span><% } %>
+      <% if (item.level) { %><span class="pill"><%= item.level %></span><% } %>
+      <% if (item["course-format"]) { %><span class="pill"><%= item["course-format"] %></span><% } %>
+    </div>
+    <p class="course-summary listing-description"><%= item.description %></p>
+    <div class="course-next">
+      <strong>Next session:</strong>
+      <% if (item["course-format"] === "Self-guided") { %>
+        <span>Start any time</span>
+      <% } else { %>
+        <span class="next-session" data-course="<%= item["course-id"] %>" data-empty="To be announced">To be announced</span>
+      <% } %>
+    </div>
+  </a>
+<% } %>
+</div>
+```

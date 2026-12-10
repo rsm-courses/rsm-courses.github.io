@@ -1,0 +1,21 @@
+---
+title: "Self-guided materials"
+subtitle: "Lessons you can work through on your own, outside of a scheduled course."
+---
+
+## Available now
+
+- [Code Security](/courses/code-security/index.qmd): a self-guided course on
+  writing and sharing research code safely at the Amsterdam UMC.
+
+More materials will be added here as they become available.
+
+## Adding new materials
+
+Materials can live in this `materials/` folder as Quarto pages, or link out to
+external lesson sites (for example a Carpentries lesson). Keep each entry
+short: a title, a one-line description, and a link.
+
+The [lesson template](lesson-template/index.qmd) shows the building blocks
+for a self-guided lesson: learning objectives, exercises with hidden
+solutions, and code examples in R and Python.

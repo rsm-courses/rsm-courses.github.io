@@ -1,0 +1,29 @@
+```{=html}
+<ul class="session-list list">
+<% for (const item of items) {
+     const d = new Date((item.date || "") + "T12:00:00");
+     const valid = !isNaN(d);
+%>
+  <li class="session" data-date="<%= item.date %>" data-end-date="<%= item['end-date'] || '' %>" <%= metadataAttrs(item) %>>
+    <div class="session-date">
+      <% if (valid) { %>
+      <span class="day"><%= d.getDate() %></span>
+      <span class="month"><%= d.toLocaleDateString('en-GB', { month: 'short' }) %></span>
+      <span class="year"><%= d.getFullYear() %></span>
+      <% } %>
+    </div>
+    <div>
+      <h3 class="listing-title">
+        <% if (item.course) { %><a href="/courses/<%= item.course %>/"><%= item.title %></a><% } else { %><%= item.title %><% } %>
+      </h3>
+      <div class="session-info">
+        <% if (item['end-date']) { const e = new Date(item['end-date'] + "T12:00:00"); %><span><i class="bi bi-calendar-event"></i> until <%= e.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }) %></span> · <% } %>
+        <% if (item.location) { %><span><i class="bi bi-geo-alt"></i> <%= item.location %></span><% } %>
+        <% if (item.registration) { %> · <a href="<%= item.registration %>">Register</a><% } %>
+      </div>
+      <% if (item.description) { %><p class="listing-description"><%= item.description %></p><% } %>
+    </div>
+  </li>
+<% } %>
+</ul>
+```

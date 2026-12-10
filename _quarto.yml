@@ -1,0 +1,57 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "RSM Courses"
+  description: "Course offerings and self-guided teaching materials from the Research Software Management team."
+  site-url: "https://rsm-courses.github.io"
+  repo-url: "https://github.com/rsm-courses/rsm-courses.github.io"
+  repo-actions: [edit, issue]
+  page-navigation: true
+  back-to-top-navigation: true
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    left:
+      - text: Courses
+        href: courses/index.qmd
+      - text: Agenda
+        href: agenda/index.qmd
+      - text: Materials
+        href: materials/index.qmd
+      - text: About
+        href: about.qmd
+    right:
+      - icon: github
+        href: "https://github.com/rsm-courses/rsm-courses.github.io"
+        aria-label: GitHub
+  sidebar:
+    - id: code-security
+      title: "Code Security"
+      style: floating
+      contents:
+        - courses/code-security/index.qmd
+        - courses/code-security/core.qmd
+        - courses/code-security/secrets.qmd
+        - courses/code-security/sensitive-data.qmd
+        - courses/code-security/sharing.qmd
+        - courses/code-security/incident-response.qmd
+  page-footer:
+    left: "Research Software Management · Amsterdam UMC"
+    right: "Built with [Quarto](https://quarto.org)"
+
+format:
+  html:
+    theme:
+      light: [cosmo, assets/theme.scss]
+    css: assets/styles.css
+    toc: true
+    toc-title: "On this page"
+    include-after-body: assets/sessions.html
+    lang: en
+
+filters:
+  - _filters/course-facts.lua
+  - _filters/sessions-data.lua

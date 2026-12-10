@@ -1,0 +1,41 @@
+<script>
+(function () {
+  var el = document.getElementById("rsm-sessions");
+  if (!el) return;
+  var sessions = [];
+  try { sessions = JSON.parse(el.textContent); } catch (e) { return; }
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  function endOf(s) { return new Date((s["end-date"] || s.endDate || s.date) + "T23:59:59"); }
+  function fmt(d) {
+    return new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  }
+  var upcoming = sessions
+    .filter(function (s) { return endOf(s) >= today; })
+    .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+
+  // Next session on course cards and course fact boxes
+  document.querySelectorAll(".next-session[data-course]").forEach(function (span) {
+    var next = upcoming.find(function (s) { return s.course === span.dataset.course; });
+    if (next) {
+      span.textContent = fmt(next.date) + (next.location ? " · " + next.location : "");
+    } else if (span.dataset.empty) {
+      span.textContent = span.dataset.empty;
+    }
+  });
+
+  // Agenda: move sessions that have ended to the "Past" list
+  var past = document.querySelector("#past-sessions .session-list");
+  var current = document.querySelector("#upcoming-sessions .session-list");
+  if (past && current) {
+    var items = Array.prototype.slice.call(current.querySelectorAll(".session"));
+    var ended = items.filter(function (li) { return endOf(li.dataset) < today; });
+    ended.reverse().forEach(function (li) { past.appendChild(li); });
+    if (!current.querySelector(".session")) {
+      current.insertAdjacentHTML("beforeend", '<li class="session-empty">No upcoming sessions scheduled yet. Check back soon.</li>');
+    }
+    if (!past.querySelector(".session")) {
+      past.insertAdjacentHTML("beforeend", '<li class="session-empty">No past sessions yet.</li>');
+    }
+  }
+})();
+</script>

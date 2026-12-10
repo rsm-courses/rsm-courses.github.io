@@ -1,0 +1,18 @@
+---
+title: Reproducibility
+description: New course on reproducible research software, linked to CODECHECK.
+course-id: reproducibility
+status: in development
+course-format: TBD
+order: 4
+---
+
+## About this course
+
+A course on making research software and analyses reproducible, connected to
+CODECHECK-related research.
+
+::: {.callout-note}
+This course is still in development. Details will be added as the curriculum
+takes shape.
+:::

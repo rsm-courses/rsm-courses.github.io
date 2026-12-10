@@ -1,0 +1,271 @@
+/*-- scss:defaults --*/
+
+// Amsterdam UMC-inspired palette. Petrol is the official value; teal and
+// tulip orange are close approximations, swap in the brand-guide hex codes
+// here and the whole site follows.
+$amc-petrol: #00373F;
+$amc-teal:   #00828A;
+$amc-tulip:  #F07D00;
+$amc-mist:   #EEF5F5;
+
+$primary:   $amc-teal;
+$secondary: $amc-petrol;
+$warning:   $amc-tulip;
+$info:      $amc-teal;
+
+$body-color: #1F2D30;
+$link-color: $amc-teal;
+$headings-color: $amc-petrol;
+$font-family-sans-serif: "Source Sans 3", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$headings-font-weight: 700;
+
+$navbar-bg: $amc-petrol;
+$navbar-fg: #FFFFFF;
+$navbar-hl: $amc-tulip;
+$footer-bg: $amc-mist;
+$footer-fg: $amc-petrol;
+
+$callout-color-note: $amc-teal;
+$callout-color-tip: $amc-teal;
+$callout-color-warning: $amc-tulip;
+$callout-color-important: $amc-petrol;
+$code-color: $amc-petrol;
+
+/*-- scss:rules --*/
+
+@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap");
+
+.navbar {
+  border-bottom: 4px solid $amc-tulip;
+}
+
+.navbar-brand .navbar-title {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+// Hero on the landing page
+.hero {
+  background: $amc-petrol;
+  color: #fff;
+  border-radius: 0.75rem;
+  padding: 2.5rem 2rem;
+  margin: 1rem 0 2.5rem;
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: $amc-tulip;
+    opacity: 0.9;
+  }
+
+  h1 {
+    color: #fff;
+    margin-top: 0;
+    font-size: 2.4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 576px) {
+    padding: 2rem 1.25rem;
+
+    &::after {
+      width: 110px;
+      height: 110px;
+      right: -45px;
+      top: -45px;
+    }
+
+    h1 { font-size: 1.9rem; }
+  }
+
+  p {
+    font-size: 1.2rem;
+    max-width: 38rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn {
+    margin-right: 0.5rem;
+    margin-top: 0.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-tulip {
+    background: $amc-tulip;
+    border-color: $amc-tulip;
+    color: $amc-petrol;
+    font-weight: 600;
+  }
+
+  .btn-outline-light:hover {
+    color: $amc-petrol;
+  }
+}
+
+// Course catalogue cards
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1.25rem;
+}
+
+.course-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #D5E3E4;
+  border-top: 6px solid $amc-teal;
+  border-radius: 0.6rem;
+  padding: 1.25rem 1.25rem 1rem;
+  background: #fff;
+  color: $body-color;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 55, 63, 0.12);
+    color: $body-color;
+  }
+
+  &.status-in-development {
+    border-top-color: $amc-tulip;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .course-summary {
+    flex-grow: 1;
+    margin-bottom: 1rem;
+  }
+
+  .course-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .course-next {
+    font-size: 0.9rem;
+    border-top: 1px solid #E3ECED;
+    padding-top: 0.6rem;
+    color: $amc-petrol;
+  }
+}
+
+.pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: $amc-mist;
+  color: $amc-petrol;
+
+  &.pill-status {
+    &::first-letter { text-transform: uppercase; }
+    background: $amc-teal;
+    color: #fff;
+  }
+
+  &.pill-status.in-development {
+    background: $amc-tulip;
+    color: $amc-petrol;
+  }
+}
+
+// Course fact box at the top of a course page
+.course-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  background: $amc-mist;
+  border-left: 6px solid $amc-teal;
+  border-radius: 0.4rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 2rem;
+
+  dt {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: $amc-teal;
+  }
+
+  dd {
+    margin: 0;
+    &::first-letter { text-transform: uppercase; }
+    font-weight: 600;
+    color: $amc-petrol;
+  }
+}
+
+// Agenda
+.session-list {
+  list-style: none;
+  padding: 0;
+}
+
+.session-empty {
+  padding: 1rem 0;
+  color: #4A5C60;
+}
+
+.session {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  padding: 1rem 0;
+  border-bottom: 1px solid #E3ECED;
+
+  .session-date {
+    flex: 0 0 4.5rem;
+    text-align: center;
+    background: $amc-petrol;
+    color: #fff;
+    border-radius: 0.5rem;
+    padding: 0.4rem 0;
+    line-height: 1.1;
+
+    .day { font-size: 1.6rem; font-weight: 700; display: block; }
+    .month { font-size: 0.8rem; text-transform: uppercase; display: block; }
+    .year { font-size: 0.75rem; opacity: 0.8; display: block; }
+  }
+
+  h3 {
+    font-size: 1.15rem;
+    margin: 0 0 0.25rem;
+  }
+
+  .session-info {
+    color: #4A5C60;
+    font-size: 0.95rem;
+  }
+}
+
+#past-sessions .session-date {
+  background: #9AAEB1;
+}
+
+// Self-guided lessons: exercise and solution callouts
+.callout.exercise {
+  border-left-color: $amc-tulip !important;
+}
+
+.callout.solution {
+  border-left-color: $amc-teal !important;
+}
