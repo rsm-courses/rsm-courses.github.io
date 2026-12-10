@@ -1,0 +1,28 @@
+---
+title: "Agenda"
+subtitle: "Scheduled course sessions. Register through the link with each session."
+# Sessions are maintained in agenda/sessions.yml
+toc: false
+listing:
+  - id: sessions
+    contents: sessions.yml
+    template: ../_templates/sessions.ejs
+    sort: "date"
+    date-format: "YYYY-MM-DD"
+    fields: [title, date, end-date, course, location, registration, description]
+---
+
+:::: {#upcoming-sessions}
+## Upcoming
+
+::: {#sessions}
+:::
+::::
+
+::: {#past-sessions}
+## Past
+
+```{=html}
+<ul class="session-list"></ul>
+```
+:::

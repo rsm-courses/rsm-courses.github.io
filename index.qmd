@@ -1,0 +1,35 @@
+---
+pagetitle: "RSM Courses"
+page-layout: full
+title-block-banner: false
+toc: false
+listing:
+  - id: course-catalogue
+    contents:
+      - courses/*/index.qmd
+    template: _templates/course-cards.ejs
+    sort: "order"
+    fields: [title, description, status, level, course-format, course-id, order]
+---
+
+::: {.hero}
+# Learn to build better research software
+
+Courses and self-guided materials from the Research Software Management team
+at Amsterdam UMC. Join a scheduled session or work through a lesson at your
+own pace.
+
+[Browse courses](courses/index.qmd){.btn .btn-tulip}
+[See the agenda](agenda/index.qmd){.btn .btn-outline-light}
+:::
+
+## Course catalogue
+
+::: {#course-catalogue}
+:::
+
+## Learn on your own
+
+Prefer to learn at your own pace? The [self-guided materials](materials/index.qmd)
+collect lessons with exercises and worked solutions that you can go through
+whenever it suits you.

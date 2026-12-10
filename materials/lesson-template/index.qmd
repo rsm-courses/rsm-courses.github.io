@@ -1,0 +1,70 @@
+---
+title: "Lesson template"
+subtitle: "Copy this page to start a new self-guided lesson."
+---
+
+::: {.callout-note appearance="simple" icon=false}
+## Learning objectives
+
+After this lesson you can:
+
+- describe what the lesson is about in one sentence
+- apply the main technique to your own code
+:::
+
+## Introduction
+
+Explain the idea in a few short paragraphs. Keep code examples small and
+show them in both R and Python when the lesson applies to both.
+
+::: {.panel-tabset group="language"}
+## R
+
+```r
+scores <- c(12, 15, 9, 20)
+mean(scores)
+```
+
+## Python
+
+```python
+scores = [12, 15, 9, 20]
+sum(scores) / len(scores)
+```
+:::
+
+## Exercise
+
+::: {.callout-tip .exercise icon=false}
+## Exercise 1: compute a mean
+
+Compute the mean of `c(3, 5, 7)` without using `mean()`.
+:::
+
+::::: {.callout-note .solution collapse="true" icon=false}
+## Solution
+
+::: {.panel-tabset group="language"}
+## R
+
+```r
+x <- c(3, 5, 7)
+sum(x) / length(x)
+```
+
+## Python
+
+```python
+x = [3, 5, 7]
+sum(x) / len(x)
+```
+:::
+:::::
+
+## Key points
+
+::: {.callout-important appearance="simple" icon=false}
+## Key points
+
+- Summarise the lesson in two or three bullets.
+:::

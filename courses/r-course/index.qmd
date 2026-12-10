@@ -1,0 +1,26 @@
+---
+title: R Course
+description: Carpentry-based introduction to R for research, run jointly with VU, UvA and HvA.
+course-id: r-course
+status: current
+level: Introductory
+course-format: Carpentry
+partners: [VU, UvA, HvA]
+order: 1
+---
+
+## About this course
+
+A Carpentry-style course covering the basics of R for research software and
+data work. Run jointly with VU, UvA and HvA.
+
+## Topics covered
+
+- R basics and RStudio
+- Data wrangling
+- Version control with Git/GitHub (integrated into this course rather than
+  taught separately)
+
+## Self-guided materials
+
+Coming soon. See the [Materials](/materials/index.qmd) section.

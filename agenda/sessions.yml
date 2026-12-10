@@ -1,0 +1,24 @@
+# Upcoming and past course sessions. One entry per session.
+# The agenda page, the course cards and each course page read this file.
+#
+#   title:            shown on the agenda
+#   date / end-date:  YYYY-MM-DD (end-date is optional, for multi-day sessions)
+#   course:           folder name of the course under courses/ (links the session to the course)
+#   location:         optional
+#   registration:     optional registration link
+#   description:      one line about the session
+
+- title: "R Course: Autumn session"
+  date: 2026-10-15
+  end-date: 2026-10-16
+  course: r-course
+  location: Amsterdam UMC
+  registration: https://example.com/register
+  description: Two-day introduction to R, run jointly with VU, UvA and HvA.
+
+- title: "Python Course: Autumn session"
+  date: 2026-11-05
+  course: python-course
+  location: Amsterdam UMC
+  registration: https://example.com/register
+  description: Two-day introduction to Python, run jointly with VU, UvA and HvA.

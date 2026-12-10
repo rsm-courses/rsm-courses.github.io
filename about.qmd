@@ -1,0 +1,20 @@
+---
+title: "About"
+---
+
+This site collects the courses and self-guided teaching materials offered by
+the Research Software Management (RSM) team at Amsterdam UMC.
+
+## Our courses
+
+We run Carpentry-based introductions to R and Python together with VU, UvA and
+HvA, and develop new courses on topics such as code security and
+reproducibility. See the [course catalogue](courses/index.qmd) and the
+[agenda](agenda/index.qmd) for what is coming up.
+
+## Contributing
+
+The site is built with [Quarto](https://quarto.org) from the
+[rsm-courses.github.io](https://github.com/rsm-courses/rsm-courses.github.io)
+repository. Every page has an "Edit this page" link; suggestions and fixes are
+welcome as issues or pull requests.

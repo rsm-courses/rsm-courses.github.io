@@ -1,0 +1,20 @@
+---
+title: Code Security
+description: Self-guided course on code security at the Amsterdam UMC.
+course-id: code-security
+status: current
+course-format: Self-guided
+order: 3
+---
+
+A self-guided course on writing and sharing research code safely at the
+Amsterdam UMC. Work through the modules in order, at your own pace. Use the
+sidebar to move between modules.
+
+## Modules
+
+1. [Core principles](core.qmd)
+2. [Secrets](secrets.qmd)
+3. [Sensitive data](sensitive-data.qmd)
+4. [Sharing code](sharing.qmd)
+5. [Incident response](incident-response.qmd)

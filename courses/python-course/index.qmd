@@ -1,0 +1,26 @@
+---
+title: Python Course
+description: Carpentry-based introduction to Python for research, run jointly with VU, UvA and HvA.
+course-id: python-course
+status: current
+level: Introductory
+course-format: Carpentry
+partners: [VU, UvA, HvA]
+order: 2
+---
+
+## About this course
+
+A Carpentry-style course covering the basics of Python for research software
+and data work. Run jointly with VU, UvA and HvA.
+
+## Topics covered
+
+- Python basics
+- Working with data
+- Version control with Git/GitHub (integrated into this course rather than
+  taught separately)
+
+## Self-guided materials
+
+Coming soon. See the [Materials](/materials/index.qmd) section.

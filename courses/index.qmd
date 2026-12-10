@@ -1,0 +1,16 @@
+---
+title: "Courses"
+subtitle: "Everything we teach, from scheduled Carpentry workshops to self-guided courses."
+page-layout: full
+toc: false
+listing:
+  - id: all-courses
+    contents:
+      - "*/index.qmd"
+    template: ../_templates/course-cards.ejs
+    sort: "order"
+    fields: [title, description, status, level, course-format, course-id, order]
+---
+
+::: {#all-courses}
+:::

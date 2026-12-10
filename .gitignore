@@ -1,9 +1,7 @@
-*.gem
-.bundle/
-.jekyll-cache/
-.jekyll-metadata
-.sass-cache/
-Gemfile.lock
-_site/
-node_modules/
-vendor/
+/.quarto/
+/_site/
+/_freeze/
+*_files/
+.DS_Store
+
+**/*.quarto_ipynb
