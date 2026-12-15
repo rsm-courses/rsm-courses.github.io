@@ -42,6 +42,18 @@ Making a public repository private again does not undo anything: anyone may
 already have cloned or forked it, and search engines and archives may have
 copies.
 
+::: {.quiz}
+You made a repository public by mistake an hour ago, and it has a data file
+in its history. Does making it private again solve the problem?
+
+- Yes, nobody can see it any more.
+    - Anyone may have cloned or forked it in that hour, and those copies stay.
+- [It limits the damage, but you still need to report it.]{.correct}
+    - Make it private first, then follow [If something goes wrong](incident-response.qmd).
+- No, so there is no point in making it private.
+    - It is still the right first step: it stops new copies being made.
+:::
+
 ## Give people the access they need
 
 Add collaborators under **Settings → Collaborators and teams**, and pick the
@@ -59,6 +71,18 @@ Then keep it tidy:
 - For external collaborators, agree with your project lead who gets access,
   and give them access to the repositories they need only.
 - In a GitHub organisation, use teams to manage groups of people.
+
+::: {.quiz}
+Your supervisor wants to follow your work and comment on it, but won't change
+the code. Which role do you give them?
+
+- [Read]{.correct}
+    - Read lets them see everything and comment on issues and pull requests.
+- Write
+    - Write also lets them push code. Give the lowest role that works.
+- Admin
+    - Admin can change settings, visibility and access. Only for owners.
+:::
 
 ## Protect your main branch
 
@@ -150,6 +174,30 @@ its own DOI.
 
 ## Check yourself
 
+::: {.spot-leak leaks="9,13"}
+This GitHub Actions workflow runs the analysis on every push. Click the lines
+that would leak something to anyone who can read the repository.
+
+```yaml
+name: Analysis
+on: [push]
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -r requirements.txt
+      - run: python download.py --token 3f9a1c7e5b2d4a8f
+      - run: python analysis.py
+      - uses: actions/upload-artifact@v4
+        with:
+          path: data/
+```
+
+- 9: A token written into the workflow. Store it as a repository secret and use `${{ secrets.API_TOKEN }}`.
+- 13: This uploads the whole `data/` folder as a downloadable artifact. Anyone who can read the repository can download it.
+:::
+
 ::: {.callout-tip .exercise icon=false}
 ## Exercise: ready to publish?
 
@@ -171,7 +219,7 @@ repository with only the final code, and keep the original private.
 
 ## Checklist
 
-::: {.checklist}
+::: {.checklist .saved}
 - 2FA is on for my GitHub account.
 - My repositories start private, and collaborators have the lowest role that
   works.

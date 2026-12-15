@@ -34,6 +34,18 @@ which needs coordination with everyone who has a copy (see
 [If something goes wrong](incident-response.qmd)). That is why this course is
 mostly about making sure things never get committed in the first place.
 
+::: {.quiz}
+Yesterday you committed `patients.csv`. Today you deleted it and committed
+again. Is the file still in the repository?
+
+- No, deleting it removed it.
+    - The current version no longer has it, but yesterday's commit still does. Anyone with access can get it back.
+- [Yes, the earlier commit still contains it.]{.correct}
+    - Every commit is a full snapshot. Deleting the file only changes the newest one.
+- Only if the repository is public.
+    - Private or public makes no difference to the history. It only changes who can read it.
+:::
+
 ## 1. What not to commit
 
 These four categories never go into a repository, private or public.
@@ -132,6 +144,18 @@ below comes with one that already covers data files, medical formats and
 credentials. Add patterns for your own project, but don't remove the
 security patterns.
 
+::: {.quiz}
+You add `*.csv` to `.gitignore`. Last week, `results.csv` was already
+committed. You change `results.csv` and commit. What happens?
+
+- Git ignores the change, because the file matches `*.csv`.
+    - `.gitignore` only applies to files git does not track yet.
+- [Git commits the change, because the file is already tracked.]{.correct}
+    - Exactly. Use `git rm --cached results.csv` to stop tracking it.
+- Git removes the file from the history.
+    - `.gitignore` never changes the history.
+:::
+
 ## 3. The safety net: the secure repository template
 
 You don't have to be perfect. Amsterdam UMC has a
@@ -229,6 +253,17 @@ The checks look for patterns, so they miss things. Some examples:
 So the template is a safety net, not a replacement for the rule: **data stays
 in `data/`, and you look at what you commit** (`git diff --staged`).
 
+::: {.quiz}
+Which of these would the secure template **not** stop?
+
+- An Excel file in `scripts/`
+    - `.xlsx` is a blocked file type, wherever it is in the repository.
+- A GitHub token pasted into a script
+    - gitleaks recognises GitHub tokens and blocks the commit.
+- [A list of patient numbers in an R script]{.correct}
+    - Patient numbers are not detected. This one is up to you.
+:::
+
 ## 4. If something goes wrong
 
 ::: {.callout-warning icon=false}
@@ -246,6 +281,26 @@ in `data/`, and you look at what you commit** (`git diff --staged`).
 :::
 
 ## Check yourself
+
+::: {.spot-leak leaks="4,5,6"}
+Spot the leaks: click every line that should not be committed, then check
+your answer.
+
+```python
+import pandas as pd
+import os
+
+# Export from Marja Visser's cohort, see her email of 3 March
+df = pd.read_csv("C:/Users/mvisser/Desktop/cohort_export.csv")
+api_key = "3f9a1c7e5b2d4a8f9e0c1b7d6a5f4e3c"
+summary = df.groupby("treatment")["age"].mean()
+summary.to_csv("results/mean_age.csv")
+```
+
+- 4: A real person's name. Comments are committed too.
+- 5: A full path with a username and a data file on a desktop. Put data in `data/` and use a relative path.
+- 6: A hard-coded API key. Read it from an environment variable (see [Secrets & credentials](secrets.qmd)).
+:::
 
 ::: {.callout-tip .exercise icon=false}
 ## Exercise: spot the problems
@@ -277,7 +332,7 @@ analysis/
 
 ## Checklist
 
-::: {.checklist}
+::: {.checklist .saved}
 - I know that a committed file stays in the history, also after I delete it.
 - My repository started from the secure template, or has the same checks.
 - I installed both hooks (`pre-commit install` and `--hook-type pre-push`) and

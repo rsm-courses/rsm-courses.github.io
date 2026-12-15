@@ -891,3 +891,160 @@ pre:not(.sourceCode) {
   padding: 0.6rem 0.8rem;
   border-radius: 0.35rem;
 }
+
+// ---------- Interactive course elements (assets/course-interactive.js) ----------
+.quiz {
+  border: 1px solid #DCE7E8;
+  border-left: 5px solid $amc-teal;
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem 0.75rem;
+  margin: 1.5rem 0;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 55, 63, 0.04);
+
+  > p { font-weight: 600; color: $amc-petrol; margin-bottom: 0.75rem; }
+}
+
+.quiz-kicker {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: $amc-teal;
+  margin-bottom: 0.4rem;
+}
+
+.quiz-options { display: grid; gap: 0.5rem; }
+
+.quiz-option {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  border: 1px solid #DCE7E8;
+  border-radius: 0.6rem;
+  padding: 0.55rem 0.8rem;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+
+  input { margin-top: 0.35rem; accent-color: $amc-teal; }
+  &:hover { background: $amc-mist; }
+  &.is-right { border-color: $amc-teal; background: rgba($amc-teal, 0.08); }
+  &.is-wrong { border-color: #D85A30; background: #FAECE7; }
+}
+
+.quiz-feedback {
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.6rem;
+  &:empty { display: none; }
+  &.right { background: rgba($amc-teal, 0.08); color: darken($amc-teal, 12%); }
+  &.wrong { background: #FAECE7; color: #712B13; }
+}
+
+.checklist.saved li {
+  cursor: pointer;
+  border-radius: 0.4rem;
+  &::before { content: "\F584"; color: #9AAEB1; }   // empty square
+  &.is-done::before { content: "\F26D"; color: $amc-teal; }  // check-square-fill
+  &.is-done { color: #6B7D80; }
+  &:focus-visible { outline: 2px solid $amc-teal; outline-offset: 2px; }
+}
+
+.checklist-count { font-size: 0.9rem; color: #6B7D80; }
+
+.triage {
+  border: 1px solid #DCE7E8;
+  border-radius: 1rem;
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0 2rem;
+  background: $amc-mist;
+
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #DCE7E8;
+    margin: 0;
+  }
+
+  legend {
+    float: left;
+    width: auto;
+    font-size: 1rem;
+    margin: 0;
+    flex: 1 1 20rem;
+  }
+
+  .triage-choices { display: flex; gap: 0.5rem; }
+
+  .triage-choices label {
+    border: 1px solid #C9D6D8;
+    border-radius: 999px;
+    padding: 0.2rem 0.9rem;
+    background: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    color: $amc-petrol;
+  }
+
+  .triage-choices input { position: absolute; opacity: 0; }
+  .triage-choices input:checked + span { color: #fff; }
+  .triage-choices label:has(input:checked) { background: $amc-teal; border-color: $amc-teal; color: #fff; }
+  .triage-choices label:has(input:focus-visible) { outline: 2px solid $amc-petrol; outline-offset: 2px; }
+}
+
+.triage-result {
+  margin-top: 1rem;
+
+  h3 { font-size: 1.1rem; margin-bottom: 0.6rem; }
+  ol { margin-bottom: 0; }
+  li { margin-bottom: 0.3rem; }
+}
+
+.spot-leak {
+  border: 1px solid #DCE7E8;
+  border-left: 5px solid $amc-tulip;
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem 0.75rem;
+  margin: 1.5rem 0;
+  box-shadow: 0 2px 10px rgba(0, 55, 63, 0.04);
+
+  > p:first-child { font-weight: 600; color: $amc-petrol; }
+
+  // Keep code lines one per row so each can be clicked
+  pre code { white-space: pre; }
+  .leak-line {
+    display: inline-block;
+    min-width: 100%;
+    cursor: pointer;
+    border-radius: 0.25rem;
+    padding: 0 0.25rem;
+    margin: 0 -0.25rem;
+    &:hover { background: rgba($amc-teal, 0.08); }
+    &:focus-visible { outline: 2px solid $amc-teal; }
+    &.is-picked { background: rgba($amc-tulip, 0.18); }
+    &.is-found { background: rgba($amc-teal, 0.18); box-shadow: inset 3px 0 0 $amc-teal; }
+    &.is-missed { background: #FAECE7; box-shadow: inset 3px 0 0 #D85A30; }
+    &.is-wrong { background: #EEF0F1; text-decoration: line-through; text-decoration-color: #9AAEB1; }
+  }
+}
+
+.leak-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.leak-status { font-size: 0.92rem; color: #4A5C60; }
+
+.leak-explain {
+  margin: 0.5rem 0 0.25rem;
+  padding-left: 1.25rem;
+  list-style: none;
+  li { margin-bottom: 0.35rem; }
+}

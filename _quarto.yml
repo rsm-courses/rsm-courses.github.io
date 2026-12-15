@@ -3,6 +3,7 @@ project:
   output-dir: _site
   resources:
     - assets/license-chooser.js
+    - assets/course-interactive.js
 
 website:
   title: "RSM Courses"
@@ -108,7 +109,9 @@ format:
     toc: true
     toc-title: "On this page"
     title-block-banner: true
-    include-after-body: assets/sessions.html
+    include-after-body:
+      - assets/sessions.html
+      - assets/course-interactive.html
     lang: en
 
 filters:

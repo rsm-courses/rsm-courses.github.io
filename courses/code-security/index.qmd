@@ -23,6 +23,46 @@ this course covers. That's planned as a separate, future course.
 **Format:** self-guided. Start with the core module, then work through
 whichever of the three branches apply to what you're building.
 
+## Which modules do you need?
+
+Answer three questions to see your route through the course.
+
+```{=html}
+<form class="triage" aria-label="Find your modules">
+  <fieldset data-module="sensitive">
+    <legend>Does your code read or process patient or personal data?</legend>
+    <div class="triage-choices">
+      <label><input type="radio" name="t-sensitive" value="yes"><span>Yes</span></label>
+      <label><input type="radio" name="t-sensitive" value="no"><span>No</span></label>
+    </div>
+  </fieldset>
+  <fieldset data-module="secrets">
+    <legend>Does it connect to a database, an API or another service?</legend>
+    <div class="triage-choices">
+      <label><input type="radio" name="t-secrets" value="yes"><span>Yes</span></label>
+      <label><input type="radio" name="t-secrets" value="no"><span>No</span></label>
+    </div>
+  </fieldset>
+  <fieldset data-module="sharing">
+    <legend>Will you share it with others, or make it public one day?</legend>
+    <div class="triage-choices">
+      <label><input type="radio" name="t-sharing" value="yes"><span>Yes</span></label>
+      <label><input type="radio" name="t-sharing" value="no"><span>No</span></label>
+    </div>
+  </fieldset>
+  <div class="triage-result" hidden>
+    <h3>Your route</h3>
+    <ol>
+      <li class="triage-module" data-always="true"><a href="core.html">Core: the essentials</a> (15–20 min)</li>
+      <li class="triage-module" data-module="sensitive"><a href="sensitive-data.html">Sensitive data</a> (about 20 min)</li>
+      <li class="triage-module" data-module="secrets"><a href="secrets.html">Secrets &amp; credentials</a> (about 20 min)</li>
+      <li class="triage-module" data-module="sharing"><a href="sharing.html">Sharing &amp; access</a> (about 20 min)</li>
+      <li class="triage-module" data-always="true"><a href="incident-response.html">If something goes wrong</a> (about 10 min)</li>
+    </ol>
+  </div>
+</form>
+```
+
 ## Modules
 
 1. **[Core: the essentials](core.qmd)**: what not to commit, gitignore

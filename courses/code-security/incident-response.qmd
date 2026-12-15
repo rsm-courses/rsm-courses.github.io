@@ -47,6 +47,18 @@ there are to limit the damage.
 
 When in doubt, report it. A false alarm costs a few minutes.
 
+::: {.quiz}
+Ten minutes ago you pushed a `.env` file with a database password to a
+private repository. What do you do first?
+
+- Delete the file and force-push a clean history.
+    - Rewriting history alone needs coordination, and the password still works.
+- [Change the password, then report it.]{.correct}
+    - Once the password is changed, the copy in the history is useless. Then report it to your data steward.
+- Wait for the GitHub check to alert the security team.
+    - The check reports file names, not what to do about them. Act yourself, straight away.
+:::
+
 ## What to include in your report
 
 Keep the report factual, and **don't include the sensitive content itself**.
@@ -64,6 +76,17 @@ Secrets revoked:       [yes / no / not applicable]
 ```
 
 Find the commit hash with `git log --oneline -- path/to/file`.
+
+::: {.quiz}
+Which of these belongs in your incident report?
+
+- The leaked password, so they can check it.
+    - Never put the sensitive content itself in a report.
+- A few rows of the data, to show what was exposed.
+    - Describe what was exposed instead, for example "lab results of 120 patients".
+- [The repository, file and commit hash.]{.correct}
+    - That is enough to find it. Keep the content itself out of the report.
+:::
 
 ## How serious is it?
 
@@ -151,7 +174,7 @@ issue, or waiting until Monday.
 
 ## Checklist
 
-::: {.checklist}
+::: {.checklist .saved}
 - I know the three first steps: stop, contain, report.
 - I know who my data steward is and how to report a data breach.
 - I know a leaked secret is revoked first.

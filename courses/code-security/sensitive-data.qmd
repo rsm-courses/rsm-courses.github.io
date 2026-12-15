@@ -35,6 +35,18 @@ Your study protocol, data management plan and data steward decide how the
 data may be used. This module is about one part of that: keeping the data out
 of your code and your repository.
 
+::: {.quiz}
+Your dataset uses study IDs instead of names. The key that links IDs to
+patients is kept by the data manager. Is it personal data?
+
+- No, there are no names in it.
+    - Removing names is pseudonymisation, not anonymisation.
+- [Yes, pseudonymised data is still personal data.]{.correct}
+    - As long as someone can link the IDs back to people, the GDPR applies.
+- Only if it also contains dates of birth.
+    - Dates of birth add risk, but the data is personal data either way.
+:::
+
 ## Work where the data is allowed to be
 
 Before you write a line of code, check where the data is allowed to live. For
@@ -163,6 +175,17 @@ Outputs leak data just as easily as input files.
 - **Logs and console output:** don't paste them into issues or commit them
   without checking for data.
 
+::: {.quiz}
+Your model predicts an outcome for each patient. Where do the predictions go?
+
+- `results/`, because they are results.
+    - Anything in `results/` is committed. Predictions per patient are individual-level data.
+- [`data/`, and only a summary goes in `results/`.]{.correct}
+    - Keep per-patient output with the data, and commit aggregated results only.
+- A notebook, so the outputs are next to the code.
+    - Notebook outputs are committed with the notebook, so they leak the same way.
+:::
+
 ## What the scanner can and can't see
 
 The secure template scans every commit for personal information. Knowing its
@@ -186,41 +209,30 @@ The full, current list of blocked file types is in the template's
 
 ## Check yourself
 
-::: {.callout-tip .exercise icon=false}
-## Exercise: what would leave the building?
-
-You are about to commit this script. What would the scanner catch, and what
-should you fix yourself?
+::: {.spot-leak leaks="2,3,4,6"}
+You are about to commit this script. Click every line that leaks something,
+then check your answer.
 
 ```r
+library(dplyr)
 # Outlier: patient 4417823 (Marja de Boer) has an implausible weight
-raw <- read.csv("//server/projects/obesity/export_2024.csv")
+raw <- read.csv("//fs01/projects/obesity/export_2024.csv")
 raw <- raw[raw$mrn != 4417823, ]
+clean <- raw |> filter(age >= 18)
+write.csv(clean, "results/clean_data.csv")
+group_means <- clean |> group_by(arm) |> summarise(bmi = mean(bmi))
+write.csv(group_means, "results/bmi_by_arm.csv")
 ```
+
+- 2: A patient number and a full name. The scanner would likely catch the name, but not the number.
+- 3: The full server path shows where the data lives. Use `data/` or an environment variable.
+- 4: The patient number again. Keep exclusion lists with the data, for example in `data/excluded_ids.txt`.
+- 6: This writes the full, individual-level dataset to `results/`, which is committed. Write it to `data/processed/` instead. Note that `.csv` files are blocked by the template, so the hook would stop this one.
 :::
-
-::::: {.callout-note .solution collapse="true" icon=false}
-## Solution
-
-- **"Marja de Boer"** is a Dutch full name: the scanner would most likely
-  block the commit.
-- **The patient number 4417823** appears twice and is **not** detected. It
-  identifies a patient and must go.
-- **The full server path** reveals where the data lives. Read it from an
-  environment variable or use `data/`.
-
-A better version keeps the exclusion list with the data:
-
-```r
-excluded <- readLines(file.path("data", "excluded_ids.txt"))
-raw <- read.csv(file.path("data", "raw", "export.csv"))
-raw <- raw[!raw$mrn %in% excluded, ]
-```
-:::::
 
 ## Checklist
 
-::: {.checklist}
+::: {.checklist .saved}
 - I know where my data is allowed to be stored and processed.
 - All data, including individual-level outputs, lives in `data/`.
 - My code contains no paths to secure locations and no real people in
