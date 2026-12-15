@@ -88,18 +88,6 @@ Which of these belongs in your incident report?
     - That is enough to find it. Keep the content itself out of the report.
 :::
 
-## How serious is it?
-
-Your data steward and the security team assess this, but it helps to know
-roughly how incidents are prioritised:
-
-| Severity | Example | Response |
-|---|---|---|
-| **Critical** | Patient data in a public repository, a working password exposed | Within an hour |
-| **High** | Patient data in a private repository | Same day |
-| **Medium** | Personal information found, no outside access | Within two days |
-| **Low** | False positive, or already cleaned up | Within a week |
-
 ## What happens next
 
 You'll get guidance on what to do, and help where needed. Usually:
