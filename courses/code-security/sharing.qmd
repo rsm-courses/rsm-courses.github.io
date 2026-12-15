@@ -10,7 +10,6 @@ After this module you can:
 
 - secure your GitHub account with two-factor authentication
 - give collaborators the access they need, and no more
-- protect your main branch from accidental changes
 - check a repository thoroughly before making it public
 - share data with collaborators without using GitHub
 :::
@@ -83,21 +82,6 @@ the code. Which role do you give them?
 - Admin
     - Admin can change settings, visibility and access. Only for owners.
 :::
-
-## Protect your main branch
-
-Branch protection stops anyone, including you, from accidentally pushing
-broken or unchecked code to `main`. Under **Settings → Branches** (or
-**Rules → Rulesets**), add a rule for `main` that:
-
-- requires a pull request before merging, with at least one review if you work
-  with others
-- requires the security checks to pass (in the secure template, the check is
-  called **Org Security Scan**)
-- blocks force pushes and branch deletion
-
-Even if you work alone, requiring the security check means nothing reaches
-`main` without it.
 
 ## Sharing data with collaborators
 
@@ -229,7 +213,6 @@ repository with only the final code, and keep the original private.
 - 2FA is on for my GitHub account.
 - My repositories start private, and collaborators have the lowest role that
   works.
-- `main` is protected and requires the security check.
 - Data is shared through myDRE (preferred) or SURF, with a data transfer
   agreement where needed, never through GitHub.
 - Before going public, I check the whole history and get approval.
