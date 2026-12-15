@@ -27,18 +27,27 @@ whichever of the three branches apply to what you're building.
 
 1. **[Core: the essentials](core.qmd)**: what not to commit, gitignore
    basics, the safety-net tooling, and what to do if something goes wrong.
-   Everyone starts here (~15–20 min).
+   Everyone starts here (15–20 min).
 2. **[Sensitive data](sensitive-data.qmd)**: for anyone whose code touches
-   patient or personal data.
+   patient or personal data (about 20 min).
 3. **[Secrets & credentials](secrets.qmd)**: for anyone connecting to APIs,
-   databases, or other external services.
+   databases, or other external services (about 20 min).
 4. **[Sharing & access](sharing.qmd)**: for anyone with external
-   collaborators, public repos, or eventual publication plans.
+   collaborators, public repos, or eventual publication plans (about 20 min).
 5. **[If something goes wrong](incident-response.qmd)**: what to do when a
    mistake happens. Relevant to everyone, regardless of which branches
-   apply to you.
+   apply to you (about 10 min).
 
-::: {.callout-note}
-This course is still in development: the core module is being built out
-first; the branch modules will follow.
-:::
+## What this course doesn't cover
+
+This course is about code that analyses or processes research data. It
+doesn't cover building software that runs as a service, such as web
+applications, APIs or clinical tools. Topics like input validation,
+injection attacks, authentication design and network security are left out
+on purpose, not by oversight. A separate course on security for
+hospital-facing software is planned.
+
+Data storage, data management plans and the rules of secure environments
+such as myDRE are covered by your data steward and the Amsterdam UMC data
+management policies. This course covers the step from those environments to
+GitHub.

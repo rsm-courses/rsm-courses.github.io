@@ -1,7 +1,300 @@
 ---
-title: "Core principles"
+title: "Core: the essentials"
+subtitle: "What never goes into git, how .gitignore helps, the safety net that catches mistakes, and what to do when one slips through."
 ---
 
-::: {.callout-note}
-This module is still being written.
+::: {.callout-note appearance="simple" icon=false}
+## In this module (15–20 minutes)
+
+After this module you can:
+
+- name the four kinds of files and content that never belong in a repository
+- explain why deleting a file does not remove it from git
+- use `.gitignore` and know where it stops protecting you
+- start a repository from the Amsterdam UMC secure template, with the hooks installed
+- take the first three steps when something goes wrong
 :::
+
+## The one idea to remember
+
+**Once something is committed, it stays in git history.** Deleting the file
+in a later commit only hides it from the current version. Every earlier
+commit still contains it, and so does every clone, fork and backup that was
+made in the meantime. Anyone who can read the repository can get it back with
+a single command.
+
+```bash
+git rm patients.csv
+git commit -m "Remove data"
+git log --all -- patients.csv   # the file is still in the history
+```
+
+Getting something out of the history for good means rewriting that history,
+which needs coordination with everyone who has a copy (see
+[If something goes wrong](incident-response.qmd)). That is why this course is
+mostly about making sure things never get committed in the first place.
+
+## 1. What not to commit
+
+These four categories never go into a repository, private or public.
+
+```{=html}
+<div class="dont-grid">
+  <div class="dont-card">
+    <span class="dont-icon"><i class="bi bi-person-vcard"></i></span>
+    <h3>Patient and personal data</h3>
+    <ul>
+      <li>Names, addresses, email addresses</li>
+      <li>Patient IDs, BSNs, dates of birth</li>
+      <li>Free-text notes about people</li>
+    </ul>
+  </div>
+  <div class="dont-card">
+    <span class="dont-icon"><i class="bi bi-key"></i></span>
+    <h3>Passwords and API keys</h3>
+    <ul>
+      <li>Database passwords</li>
+      <li>API keys and access tokens</li>
+      <li><code>.env</code> files</li>
+    </ul>
+  </div>
+  <div class="dont-card">
+    <span class="dont-icon"><i class="bi bi-patch-check"></i></span>
+    <h3>Certificates and private keys</h3>
+    <ul>
+      <li>SSH keys (<code>id_rsa</code>, <code>id_ed25519</code>)</li>
+      <li><code>.pem</code>, <code>.key</code>, <code>.p12</code> files</li>
+      <li>Service account files</li>
+    </ul>
+  </div>
+  <div class="dont-card">
+    <span class="dont-icon"><i class="bi bi-database"></i></span>
+    <h3>Data files</h3>
+    <ul>
+      <li><code>.csv</code>, <code>.xlsx</code>, <code>.sav</code>, <code>.RData</code></li>
+      <li>Imaging, signals, sequencing data</li>
+      <li>Database dumps and zip archives</li>
+    </ul>
+  </div>
+</div>
+```
+
+The rule for data is simple: **data files never go into git**, also when the
+data is "anonymised", "just a small test file", or something you "will delete
+later". Even anonymised data can carry a risk of re-identification, and git
+keeps the file regardless.
+
+What does belong in the repository: your code, documentation, and results
+that contain no individual-level data, such as aggregated tables and figures.
+
+## 2. `.gitignore` basics
+
+A `.gitignore` file lists file patterns that git should leave alone. A file
+that matches a pattern will not show up in `git status` and is skipped by
+`git add`.
+
+```bash
+# Data
+data/
+*.csv
+*.xlsx
+
+# Credentials
+.env
+*.pem
+```
+
+It helps, but it has two limits that catch people out:
+
+::: {.callout-warning}
+## Where `.gitignore` stops protecting you
+
+- **It only works for files git does not track yet.** If a file was committed
+  before you added it to `.gitignore`, git keeps tracking it and keeps
+  committing every change to it.
+- **It can be overruled.** `git add -f data.csv` adds an ignored file anyway.
+:::
+
+If a file is already tracked, adding it to `.gitignore` is not enough. Tell
+git to stop tracking it (the file stays on your disk):
+
+```bash
+git rm --cached data/patients.csv
+git commit -m "Stop tracking data file"
+```
+
+This stops future changes from being committed, but the earlier commits still
+contain the file. If it held sensitive content, treat it as an incident (see
+step 4 below).
+
+You do not need to write a `.gitignore` from scratch. The secure template
+below comes with one that already covers data files, medical formats and
+credentials. Add patterns for your own project, but don't remove the
+security patterns.
+
+## 3. The safety net: the secure repository template
+
+You don't have to be perfect. Amsterdam UMC has a
+[secure repository template](https://github.com/AmsterdamUMC/repo-template-secure)
+that checks your work at four moments and stops most mistakes before they
+leave your computer.
+
+| Layer | When it runs | What it does | Can be skipped? |
+|---|---|---|---|
+| `.gitignore` | `git add` | Ignores data and credential files | Yes, with `-f` |
+| Pre-commit hook | `git commit` | Blocks data files, personal information and secrets | Yes, with `--no-verify` |
+| Pre-push hook | `git push` | Checks every commit before it leaves your computer | Yes, with `--no-verify` |
+| GitHub Actions | After the push | Checks again on GitHub, blocks the pull request and alerts the security team | No |
+
+### Start a new repository from the template
+
+::: {.steps}
+1. **Create the repository.** Open the
+   [template on GitHub](https://github.com/AmsterdamUMC/repo-template-secure),
+   click **Use this template** → **Create a new repository**, and choose
+   **Private**. Always start private.
+2. **Clone it and install the hooks.** Every person who works on the
+   repository has to do this on their own computer. Without it, nothing is
+   checked until your code is already on GitHub.
+
+   ```bash
+   git clone https://github.com/AmsterdamUMC/your-project.git
+   cd your-project
+   pip install pre-commit
+   pre-commit install
+   pre-commit install --hook-type pre-push
+   ```
+3. **Check that it works.** Try to commit a data file. The commit should be
+   blocked.
+
+   ```bash
+   echo "test data" > test.csv
+   git add -f test.csv
+   git commit -m "test"   # should fail
+   git reset
+   rm test.csv
+   ```
+
+   If the commit goes through, the hooks are not installed: repeat step 2.
+4. **Work in the right folders.** Put data in `data/` (ignored by git) and
+   code in `scripts/`. Results in `results/` are committed, so only put
+   aggregated, data-free outputs there.
+:::
+
+Already have a repository? You can add the same checks to it. The
+[template's README](https://github.com/AmsterdamUMC/repo-template-secure#readme)
+shows which files are involved, or [ask us for help](/support/index.qmd).
+
+### What a blocked commit looks like
+
+When a hook blocks your commit, you see a message like this in your terminal:
+
+```text
+check-forbidden-filetypes................................Failed
+- hook id: check-forbidden-filetypes
+- exit code: 1
+
+Forbidden file detected: data/patients.csv
+   Blocked by: *.csv pattern in central-gitignore.txt
+
+   This file cannot be committed. Data files must stay in
+   your local /data folder.
+```
+
+Nothing has been committed and nothing has left your computer. Read the
+message, take the file out of the commit (`git restore --staged <file>`), and
+commit again.
+
+::: {.callout-important}
+## Don't reach for `--no-verify`
+
+`git commit --no-verify` skips the hooks. The check on GitHub will still
+block the change and alert the security team, so skipping only moves the
+problem. If you think a block is a mistake (a false positive), ask for help
+instead of working around it.
+:::
+
+### What the safety net does not catch
+
+The checks look for patterns, so they miss things. Some examples:
+
+- patient IDs, BSNs, medical record numbers and phone numbers (these caused
+  too many false alarms and are not checked)
+- names and addresses that are not on the Dutch name and street lists
+- anything in Markdown (`.md`) files, which are not scanned for personal
+  information
+- data in file types that are not on the list, or inside encrypted or encoded
+  content
+
+So the template is a safety net, not a replacement for the rule: **data stays
+in `data/`, and you look at what you commit** (`git diff --staged`).
+
+## 4. If something goes wrong
+
+::: {.callout-warning icon=false}
+## Committed something you shouldn't have?
+
+1. **Stop.** Don't make new commits, and don't try to fix the history yourself
+   with a force-push.
+2. **Contain.** If the repository is public, make it private. If a password
+   or key was exposed, change or revoke it now.
+3. **Report.** Contact your data steward straight away, and report it through
+   the Amsterdam UMC data breach procedure. Don't open a public GitHub issue
+   about it.
+
+[Full steps: If something goes wrong →](incident-response.qmd)
+:::
+
+## Check yourself
+
+::: {.callout-tip .exercise icon=false}
+## Exercise: spot the problems
+
+A colleague's repository contains these files. Which ones are a problem, and
+why?
+
+```text
+analysis/
+├── 01_clean.R
+├── cohort_2023.xlsx
+├── .env
+├── .gitignore        # contains: *.xlsx
+└── README.md         # mentions "data from J. Jansen, Kalverstraat 12"
+```
+:::
+
+::::: {.callout-note .solution collapse="true" icon=false}
+## Solution
+
+- `cohort_2023.xlsx` is a data file. If it was committed before `*.xlsx` was
+  added to `.gitignore`, it is still tracked and in the history.
+- `.env` usually holds passwords or API keys and should never be committed.
+- `README.md` contains a name and an address. Markdown files are not scanned
+  for personal information, so the safety net would not catch this.
+- `01_clean.R` is fine, as long as it doesn't contain hard-coded passwords or
+  file paths that point to patient data.
+:::::
+
+## Checklist
+
+::: {.checklist}
+- I know that a committed file stays in the history, also after I delete it.
+- My repository started from the secure template, or has the same checks.
+- I installed both hooks (`pre-commit install` and `--hook-type pre-push`) and
+  saw a test commit get blocked.
+- My data lives in `data/` and I check `git diff --staged` before committing.
+- I know the first three steps when something goes wrong.
+:::
+
+## Where to next?
+
+Pick the modules that match your project. Most people need at least one.
+
+| If your code… | Read |
+|---|---|
+| reads or processes patient or personal data | [Sensitive data](sensitive-data.qmd) |
+| connects to a database, an API or another service | [Secrets & credentials](secrets.qmd) |
+| is shared with others, or will be made public | [Sharing & access](sharing.qmd) |
+
+Everyone should also read [If something goes wrong](incident-response.qmd)
+once, before they need it.

@@ -1,7 +1,186 @@
 ---
-title: "Sharing code"
+title: "Sharing & access"
+subtitle: "For anyone with collaborators, a public repository, or plans to publish their code."
 ---
 
-::: {.callout-note}
-This module is still being written.
+::: {.callout-note appearance="simple" icon=false}
+## In this module (about 20 minutes)
+
+After this module you can:
+
+- secure your GitHub account with two-factor authentication
+- give collaborators the access they need, and no more
+- protect your main branch from accidental changes
+- check a repository thoroughly before making it public
+- share data with collaborators without using GitHub
 :::
+
+## Start with your account
+
+Every protection on a repository can be bypassed by someone who logs in as
+you. So the first step is your own GitHub account:
+
+- **Turn on two-factor authentication (2FA)** under **Settings → Password and
+  authentication**. Use an authenticator app or a passkey rather than SMS.
+- **Use a unique, strong password**, stored in a password manager.
+- **Review connected apps and tokens** now and then under **Settings →
+  Applications** and **Developer settings**, and remove what you no longer
+  use.
+
+## Private by default
+
+New repositories start **private**. Make a repository public only when the
+code is ready and checked (see [Going public](#going-public) below).
+
+| | Private | Public |
+|---|---|---|
+| Who can see it | Only people you add | Anyone on the internet |
+| History | Visible to collaborators | Visible to everyone, for good |
+| Can you go back? | Yes, make it public later | Not really: copies and forks stay |
+
+Making a public repository private again does not undo anything: anyone may
+already have cloned or forked it, and search engines and archives may have
+copies.
+
+## Give people the access they need
+
+Add collaborators under **Settings → Collaborators and teams**, and pick the
+lowest role that lets them do their work:
+
+| Role | For |
+|---|---|
+| **Read** | Reviewers, supervisors who only want to look |
+| **Write** | People who actively work on the code |
+| **Admin** | Repository owners only |
+
+Then keep it tidy:
+
+- Remove people who have left the project.
+- For external collaborators, agree with your project lead who gets access,
+  and give them access to the repositories they need only.
+- In a GitHub organisation, use teams to manage groups of people.
+
+## Protect your main branch
+
+Branch protection stops anyone, including you, from accidentally pushing
+broken or unchecked code to `main`. Under **Settings → Branches** (or
+**Rules → Rulesets**), add a rule for `main` that:
+
+- requires a pull request before merging, with at least one review if you work
+  with others
+- requires the security checks to pass (in the secure template, the check is
+  called **Org Security Scan**)
+- blocks force pushes and branch deletion
+
+Even if you work alone, requiring the security check means nothing reaches
+`main` without it.
+
+## Sharing data with collaborators
+
+GitHub is for code. Data goes through other channels:
+
+| Collaborator | Use |
+|---|---|
+| Inside Amsterdam UMC | myDRE shared workspaces; network drives for non-patient data |
+| Outside Amsterdam UMC | SURF FileSender for one-off transfers, SURF Research Cloud for shared work, and a data transfer agreement via your data steward for patient data |
+
+Never use email attachments, personal Dropbox or Google Drive, or unencrypted
+USB sticks for research data.
+
+## Code you bring in
+
+Sharing works both ways. Every package you install is someone else's code
+running with your access to your data. You don't need to audit it, but do:
+
+- prefer well-known, maintained packages from CRAN, Bioconductor, PyPI or
+  conda-forge
+- check the spelling before you install: typo-named lookalike packages exist
+- record versions with `renv` (R) or a lock file (Python), so you know
+  exactly what ran
+- turn on **Dependabot alerts** under **Settings → Code security** to hear
+  about known vulnerabilities in your dependencies
+
+The [Reproducibility course](/courses/reproducibility/index.qmd) covers
+managing dependencies in more depth.
+
+## Going public {#going-public}
+
+Publishing your code is good practice, and often required by journals and
+funders. Do it on purpose, after checking the **whole history**, not just the
+current files.
+
+::: {.steps}
+1. **Run all checks on every file.** In a repository based on the secure
+   template:
+
+   ```bash
+   pre-commit run --all-files
+   ```
+2. **Look through the history.** List every file that was ever committed, and
+   search for things that should never have been there:
+
+   ```bash
+   git log --all --pretty=format: --name-only | sort -u
+   git log --all -S "password" --oneline
+   git log --all -S "@amsterdamumc.nl" --oneline
+   ```
+
+   Anything you find in the history is still there, also if the current
+   version is clean. If you find something, follow
+   [If something goes wrong](incident-response.qmd) before going public.
+3. **Make it understandable.** Add a README, a license (see
+   [Choose a license](/guides/licensing/index.qmd)) and, if you want it to be
+   cited, a `CITATION.cff` file.
+4. **Get approval.** Agree with your project lead and data steward that the
+   repository can be made public.
+5. **Change the visibility** under **Settings → General → Danger Zone**.
+:::
+
+::: {.callout-tip}
+## Not sure it's clean? Start fresh
+
+If the history is long or messy, it can be simpler to publish a new
+repository with only the final, checked code than to clean up the old one.
+Keep the original private.
+:::
+
+To archive a version with a DOI, for example for a paper, connect your
+repository to [Zenodo](https://zenodo.org); every GitHub release then gets
+its own DOI.
+
+## Check yourself
+
+::: {.callout-tip .exercise icon=false}
+## Exercise: ready to publish?
+
+Your paper has been accepted and you want to make the analysis repository
+public. The current files pass all checks. Two years ago, a student briefly
+committed an Excel file with study data and deleted it in the next commit.
+Can you make the repository public?
+:::
+
+::::: {.callout-note .solution collapse="true" icon=false}
+## Solution
+
+Not as it is. The Excel file is still in the history and anyone could
+retrieve it once the repository is public. Report it to your data steward
+first. Then either have the history cleaned (see
+[If something goes wrong](incident-response.qmd)) or publish a fresh
+repository with only the final code, and keep the original private.
+:::::
+
+## Checklist
+
+::: {.checklist}
+- 2FA is on for my GitHub account.
+- My repositories start private, and collaborators have the lowest role that
+  works.
+- `main` is protected and requires the security check.
+- Data is shared through myDRE, SURF or a data transfer agreement, never
+  through GitHub.
+- Before going public, I check the whole history and get approval.
+:::
+
+Next: [Sensitive data](sensitive-data.qmd),
+[Secrets & credentials](secrets.qmd), or
+[If something goes wrong](incident-response.qmd).

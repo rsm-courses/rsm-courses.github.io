@@ -57,8 +57,8 @@ website:
       contents:
         - courses/code-security/index.qmd
         - courses/code-security/core.qmd
-        - courses/code-security/secrets.qmd
         - courses/code-security/sensitive-data.qmd
+        - courses/code-security/secrets.qmd
         - courses/code-security/sharing.qmd
         - courses/code-security/incident-response.qmd
   page-footer:

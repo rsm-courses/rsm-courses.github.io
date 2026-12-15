@@ -832,3 +832,62 @@ a.entry-card:hover .entry-more i { transform: translateX(4px); }
   gap: 0.5rem;
   margin-top: 0.75rem;
 }
+
+// "What not to commit" cards (Code Security course): soft red, not shouty
+$dont-accent: #D85A30;
+$dont-bg:     #FAECE7;
+$dont-text:   #712B13;
+
+.dont-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 1.75rem;
+}
+
+.dont-card {
+  background: $dont-bg;
+  border: 1px solid rgba($dont-accent, 0.25);
+  border-top: 4px solid $dont-accent;
+  border-radius: 0.85rem;
+  padding: 1.1rem 1.2rem 0.6rem;
+  color: $dont-text;
+
+  h3 {
+    font-size: 1.05rem;
+    color: $dont-text;
+    margin: 0.55rem 0 0.5rem;
+  }
+
+  ul {
+    padding-left: 1.1rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  li { margin-bottom: 0.2rem; }
+
+  code {
+    color: $dont-text;
+    background: rgba(#fff, 0.6);
+  }
+}
+
+.dont-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.7rem;
+  background: rgba($dont-accent, 0.15);
+  color: $dont-accent;
+  font-size: 1.25rem;
+}
+
+// Plain code blocks (```text, terminal output) get the same box as highlighted code
+pre:not(.sourceCode) {
+  background: rgba(233, 236, 239, 0.65);
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.35rem;
+}

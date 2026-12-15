@@ -1,7 +1,234 @@
 ---
 title: "Sensitive data"
+subtitle: "For anyone whose code reads or processes patient or personal data."
 ---
 
-::: {.callout-note}
-This module is still being written.
+::: {.callout-note appearance="simple" icon=false}
+## In this module (about 20 minutes)
+
+After this module you can:
+
+- recognise personal data, including data that is pseudonymised
+- choose a suitable place to store and process it
+- write code that refers to data without containing it
+- check outputs, notebooks and test data before you commit them
+- explain what the personal information scanner does and doesn't detect
 :::
+
+## What counts as sensitive?
+
+Under the GDPR (AVG in Dutch), **personal data** is any information about a
+person who can be identified, directly or indirectly. Health data is a
+special category with stricter rules. In practice, for research code:
+
+- **Direct identifiers:** names, addresses, email addresses, phone numbers,
+  BSN, patient or hospital numbers, dates of birth.
+- **Indirect identifiers:** combinations that point to one person, such as a
+  rare diagnosis plus an age and a postcode, or exact admission dates.
+- **Pseudonymised data is still personal data.** Replacing names with study
+  IDs lowers the risk, but as long as someone holds the key, the GDPR still
+  applies.
+- **Images and signals** (scans, ECGs, recordings) often contain identifiers
+  in their metadata or content.
+
+Your study protocol, data management plan and data steward decide how the
+data may be used. This module is about one part of that: keeping the data out
+of your code and your repository.
+
+## Work where the data is allowed to be
+
+Before you write a line of code, check where the data is allowed to live. For
+patient data that is usually a secure environment, not your laptop.
+
+| Where | Good for |
+|---|---|
+| **myDRE** (Medical Research Data Environment) | Patient data. Secure, audited workspaces that you can share with collaborators. |
+| **SURF Research Cloud** | Shared computing, also with external collaborators, while the data stays in a secure environment. |
+| **Amsterdam UMC network drives** | Research data that is not patient data. |
+| **Your own computer** | Code, synthetic data, and data your data steward has approved for local use. |
+
+GitHub is for code, never for data. The secure template's checks protect the
+step **from** these environments **to** GitHub; they don't replace the
+rules of the environment itself. If you are unsure, ask your data steward.
+
+## Keep data out of your code
+
+### Put data in `data/`, and nowhere else
+
+In a repository based on the
+[secure template](https://github.com/AmsterdamUMC/repo-template-secure), the
+`data/` folder is ignored by git. Files anywhere else can be committed by
+accident.
+
+```text
+project/
+├── data/            # ignored: raw and processed data, individual outputs
+│   ├── raw/
+│   └── processed/
+├── scripts/         # committed: your code
+└── results/         # committed: aggregated, data-free outputs only
+```
+
+Describe your data in `data/README.md` (where it comes from, which files the
+code expects), without real paths, credentials or identifiers.
+
+### Don't hard-code paths to the data
+
+A full path to a secure location tells readers where your data lives, and it
+breaks on every other computer. Use a relative path to `data/`, or read the
+location from an environment variable.
+
+::: {.panel-tabset group="language"}
+## R
+
+```r
+# Not like this
+patients <- read.csv("//server/projects/cardio-2023/patients.csv")
+
+# Like this
+data_dir <- Sys.getenv("DATA_DIR", "data")
+patients <- read.csv(file.path(data_dir, "raw", "patients.csv"))
+```
+
+## Python
+
+```python
+import os
+from pathlib import Path
+import pandas as pd
+
+# Not like this
+patients = pd.read_csv(r"\\server\projects\cardio-2023\patients.csv")
+
+# Like this
+data_dir = Path(os.environ.get("DATA_DIR", "data"))
+patients = pd.read_csv(data_dir / "raw" / "patients.csv")
+```
+:::
+
+### No real people in comments, examples or tests
+
+Data leaks into code in small ways: a comment that explains an edge case
+with a real patient, a test that uses a few rows copied from the real file, a
+README example. Use clearly fake values, or generate test data in code.
+
+::: {.panel-tabset group="language"}
+## R
+
+```r
+set.seed(1)
+test_data <- data.frame(
+  patient_id = sprintf("PAT%03d", 1:10),
+  age        = sample(20:80, 10),
+  treatment  = sample(c("A", "B"), 10, replace = TRUE)
+)
+```
+
+## Python
+
+```python
+import numpy as np
+import pandas as pd
+
+rng = np.random.default_rng(1)
+test_data = pd.DataFrame({
+    "patient_id": [f"PAT{i:03d}" for i in range(1, 11)],
+    "age": rng.integers(20, 80, 10),
+    "treatment": rng.choice(["A", "B"], 10),
+})
+```
+:::
+
+## Check your outputs
+
+Outputs leak data just as easily as input files.
+
+- **Results:** commit aggregated results (group means, model coefficients,
+  figures without individual points). Keep anything per patient, such as
+  predictions or per-subject cross-validation results, in `data/`.
+- **Small numbers:** a table cell with very few people can identify them.
+  Check your study's rules for minimum cell sizes before sharing tables.
+- **Notebooks:** Jupyter notebooks store their outputs, including printed
+  data frames, plots and error messages with file paths. Clear the outputs
+  before you commit, for example automatically with
+  [nbstripout](https://github.com/kynan/nbstripout):
+
+  ```bash
+  pip install nbstripout
+  nbstripout --install
+  ```
+
+  For R Markdown and Quarto, commit the source (`.Rmd`, `.qmd`), not the
+  rendered HTML that contains your data.
+- **Logs and console output:** don't paste them into issues or commit them
+  without checking for data.
+
+## What the scanner can and can't see
+
+The secure template scans every commit for personal information. Knowing its
+limits tells you where you still need to look yourself.
+
+| Detected | Not detected |
+|---|---|
+| Dutch full names (first name **and** surname, from name lists) | Patient IDs, BSNs, medical record numbers |
+| Dutch street addresses (street name plus house number) | Phone numbers and dates of birth |
+| Email addresses (except placeholders like `example@`) | Names and streets that are not on the lists |
+| Data file types such as `.csv`, `.xlsx`, `.sav`, `.nii`, `.dcm`, `.vcf` | Anything in Markdown (`.md`) files |
+
+The scanner checks the text in your files, not variable names: a column
+called `patient_name` is fine, the name "Jan de Vries" in a comment is not.
+Code that anonymises names may trigger it on purpose. If you get a false
+positive, don't bypass the hook; ask for an exception (see
+[If something goes wrong](incident-response.qmd#false-positives)).
+
+The full, current list of blocked file types is in the template's
+[SECURITY.md](https://github.com/AmsterdamUMC/repo-template-secure/blob/main/SECURITY.md#forbidden-content).
+
+## Check yourself
+
+::: {.callout-tip .exercise icon=false}
+## Exercise: what would leave the building?
+
+You are about to commit this script. What would the scanner catch, and what
+should you fix yourself?
+
+```r
+# Outlier: patient 4417823 (Marja de Boer) has an implausible weight
+raw <- read.csv("//server/projects/obesity/export_2024.csv")
+raw <- raw[raw$mrn != 4417823, ]
+```
+:::
+
+::::: {.callout-note .solution collapse="true" icon=false}
+## Solution
+
+- **"Marja de Boer"** is a Dutch full name: the scanner would most likely
+  block the commit.
+- **The patient number 4417823** appears twice and is **not** detected. It
+  identifies a patient and must go.
+- **The full server path** reveals where the data lives. Read it from an
+  environment variable or use `data/`.
+
+A better version keeps the exclusion list with the data:
+
+```r
+excluded <- readLines(file.path("data", "excluded_ids.txt"))
+raw <- read.csv(file.path("data", "raw", "export.csv"))
+raw <- raw[!raw$mrn %in% excluded, ]
+```
+:::::
+
+## Checklist
+
+::: {.checklist}
+- I know where my data is allowed to be stored and processed.
+- All data, including individual-level outputs, lives in `data/`.
+- My code contains no paths to secure locations and no real people in
+  comments, tests or examples.
+- I clear notebook outputs and commit only aggregated results.
+- I know the scanner does not detect patient IDs, BSNs or anything in `.md`
+  files.
+:::
+
+Next: [Secrets & credentials](secrets.qmd), [Sharing & access](sharing.qmd),
+or [If something goes wrong](incident-response.qmd).

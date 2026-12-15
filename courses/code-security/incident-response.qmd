@@ -1,7 +1,162 @@
 ---
-title: "Incident response"
+title: "If something goes wrong"
+subtitle: "What to do when data, personal information or a secret ends up in a repository. For everyone."
 ---
 
-::: {.callout-note}
-This module is still being written.
+::: {.callout-warning icon=false}
+## Something has just happened? Do this now
+
+1. **Stop.** Don't make new commits, and don't try to rewrite the history
+   yourself.
+2. **Contain.** If the repository is public, make it private (**Settings →
+   General → Danger Zone → Change visibility**). If a password, key or token
+   was exposed, revoke or change it in the service that issued it.
+3. **Report.** Contact your data steward with the subject
+   **SECURITY INCIDENT**, and report it through the Amsterdam UMC data breach
+   procedure. Don't open a public GitHub issue or post about it in a public
+   channel.
+
+Then read on.
 :::
+
+## Why you shouldn't fix it alone
+
+The instinct is to delete the file, force-push a cleaned history and hope no
+one noticed. That usually makes things worse:
+
+- deleting the file leaves it in the history
+- a force-push without coordination breaks everyone else's copy, and their
+  old copies still contain the data
+- GitHub can keep cached views of old commits and pull requests that a
+  force-push doesn't remove
+- the data breach procedure has deadlines: a breach involving personal data
+  may have to be reported to the Dutch Data Protection Authority within
+  72 hours, and your organisation decides that, not you
+
+Reporting quickly is not about blame. Mistakes like this happen to
+experienced people too, and the sooner they are reported, the more options
+there are to limit the damage.
+
+## What counts as an incident?
+
+- data files or personal information committed to any branch, also in a
+  private repository
+- a password, API key or token in code or history
+- a repository made public before it was checked
+- an alert from the security checks on GitHub that you can't explain
+
+When in doubt, report it. A false alarm costs a few minutes.
+
+## What to include in your report
+
+Keep the report factual, and **don't include the sensitive content itself**.
+
+```text
+Repository:            [organisation/repository-name]
+Branch:                [main / other]
+What was exposed:      [patient data / personal information / password or key]
+File(s):               [path/to/file]
+Commit:                [commit hash]
+When committed:        [date and time]
+Public or private:     [public / private]
+Others with a copy:    [yes / no / unknown]
+Secrets revoked:       [yes / no / not applicable]
+```
+
+Find the commit hash with `git log --oneline -- path/to/file`.
+
+## How serious is it?
+
+Your data steward and the security team assess this, but it helps to know
+roughly how incidents are prioritised:
+
+| Severity | Example | Response |
+|---|---|---|
+| **Critical** | Patient data in a public repository, a working password exposed | Within an hour |
+| **High** | Patient data in a private repository | Same day |
+| **Medium** | Personal information found, no outside access | Within two days |
+| **Low** | False positive, or already cleaned up | Within a week |
+
+## What happens next
+
+You'll get guidance on what to do, and help where needed. Usually:
+
+::: {.steps}
+1. **Assessment.** What was exposed, for how long, and who could see it.
+2. **Cleaning the history.** The file or secret is removed from every commit
+   with a tool such as
+   [git-filter-repo](https://github.com/newren/git-filter-repo), and the
+   cleaned history is force-pushed once everyone agrees. Don't make new
+   commits in the meantime.
+3. **Everyone re-clones.** Old copies still contain the data. Each
+   collaborator saves their unpushed work, deletes their local copy and clones
+   again. Pulling into an old copy is not enough.
+4. **Remaining copies.** Forks, caches on GitHub and copies elsewhere are
+   tracked down and removed where possible.
+5. **Looking back.** What made it possible, and what would have caught it
+   earlier? Often the answer is a missing hook installation or a file outside
+   `data/`.
+:::
+
+## Secrets: revoke first
+
+For passwords, API keys and tokens, the most important step is the one you
+can take yourself, right away: **revoke the secret** in the service that
+issued it and create a new one. Once it no longer works, the copy in your
+history can do no harm. See [Secrets & credentials](secrets.qmd).
+
+## False positives {#false-positives}
+
+Sometimes the checks block something that is fine, such as a public reference
+file or code that anonymises names. In that case:
+
+1. Make sure it really is harmless.
+2. Don't bypass the check with `--no-verify`. The check on GitHub would block
+   it anyway.
+3. Ask for an exception: open an issue in
+   [org-security-workflows](https://github.com/AmsterdamUMC/org-security-workflows/issues)
+   that says what is blocked and why it's harmless. Never include sensitive
+   content in the issue.
+
+For fake examples and test data, the easier fix is usually to make them
+obviously fake.
+
+## Near misses
+
+A hook that blocked a commit did its job. But if something nearly went
+wrong, for example data that turned up outside `data/`, or a colleague whose
+hooks were never installed, tell us. Near misses show where the safety net or
+this course can be improved.
+
+## Check yourself
+
+::: {.callout-tip .exercise icon=false}
+## Exercise: Friday afternoon
+
+On Friday afternoon you see that the CSV with your cohort's lab results was
+pushed to your public repository on Tuesday. What do you do first, and what
+do you avoid?
+:::
+
+::::: {.callout-note .solution collapse="true" icon=false}
+## Solution
+
+First: make the repository private, then contact your data steward
+(subject SECURITY INCIDENT) and report it through the data breach procedure,
+today. The 72-hour clock for reporting a breach may already be running.
+
+Avoid: deleting the file and force-pushing on your own, opening a public
+issue, or waiting until Monday.
+:::::
+
+## Checklist
+
+::: {.checklist}
+- I know the three first steps: stop, contain, report.
+- I know who my data steward is and how to report a data breach.
+- I know a leaked secret is revoked first.
+- I won't bypass a check because of a false positive, but ask for an
+  exception.
+:::
+
+Back to the [course overview](index.qmd).
