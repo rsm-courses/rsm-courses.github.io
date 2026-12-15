@@ -54,7 +54,7 @@ patient data that is usually a secure environment, not your laptop.
 
 | Where | Good for |
 |---|---|
-| **myDRE** (Medical Research Data Environment) | Patient data. Secure, audited workspaces that you can share with collaborators. |
+| **myDRE** (Medical Research Data Environment) | Patient data. Secure, audited workspaces that you can share with collaborators, also outside Amsterdam UMC. The preferred option. |
 | **SURF Research Cloud** | Shared computing, also with external collaborators, while the data stays in a secure environment. |
 | **Amsterdam UMC network drives** | Research data that is not patient data. |
 | **Your own computer** | Code, synthetic data, and data your data steward has approved for local use. |

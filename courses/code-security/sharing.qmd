@@ -103,10 +103,16 @@ Even if you work alone, requiring the security check means nothing reaches
 
 GitHub is for code. Data goes through other channels:
 
-| Collaborator | Use |
+| Option | Use for |
 |---|---|
-| Inside Amsterdam UMC | myDRE shared workspaces; network drives for non-patient data |
-| Outside Amsterdam UMC | SURF FileSender for one-off transfers, SURF Research Cloud for shared work, and a data transfer agreement via your data steward for patient data |
+| **myDRE** (preferred) | Working on the data together. Collaborators inside and outside Amsterdam UMC can be invited to a myDRE workspace, and the data stays in the secure environment. |
+| **SURF Research Cloud** | Shared computing with collaborators, also outside Amsterdam UMC. |
+| **SURF FileSender** | One-off transfers of files to someone else. |
+| **Network drives** | Non-patient data, for colleagues inside Amsterdam UMC. |
+
+When you share data with people outside Amsterdam UMC, a data transfer
+agreement may still be needed, also when you use myDRE. Check with your data
+steward before you give anyone access.
 
 Never use email attachments, personal Dropbox or Google Drive, or unencrypted
 USB sticks for research data.
@@ -224,8 +230,8 @@ repository with only the final code, and keep the original private.
 - My repositories start private, and collaborators have the lowest role that
   works.
 - `main` is protected and requires the security check.
-- Data is shared through myDRE, SURF or a data transfer agreement, never
-  through GitHub.
+- Data is shared through myDRE (preferred) or SURF, with a data transfer
+  agreement where needed, never through GitHub.
 - Before going public, I check the whole history and get approval.
 :::
 
