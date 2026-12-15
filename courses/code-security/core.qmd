@@ -274,7 +274,7 @@ Which of these would the secure template **not** stop?
 2. **Contain.** If the repository is public, make it private. If a password
    or key was exposed, change or revoke it now.
 3. **Report.** Contact your data steward straight away, and report it with
-   the Amsterdam UMC [data breach form](https://tulpintranet.nl/f5-w-68747470733a2f2f616d7374657264616d756d632e6970726f76612e6e6c$$/cases/fillout/#/new/?formId=810) (intranet only). Don't open a
+   the Amsterdam UMC [data breach form](https://amsterdamumc.iprova.nl/cases/fillout/#/new/?formId=810) (intranet only). Don't open a
    public GitHub issue about it.
 
 [Full steps: If something goes wrong →](incident-response.qmd)

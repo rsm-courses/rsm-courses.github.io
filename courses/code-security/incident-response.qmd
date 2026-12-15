@@ -13,7 +13,7 @@ subtitle: "What to do when data, personal information or a secret ends up in a r
    was exposed, revoke or change it in the service that issued it.
 3. **Report.** Contact your data steward with the subject
    **SECURITY INCIDENT**, and report it with the Amsterdam UMC
-   [data breach form](https://tulpintranet.nl/f5-w-68747470733a2f2f616d7374657264616d756d632e6970726f76612e6e6c$$/cases/fillout/#/new/?formId=810) (intranet only). Don't open a public GitHub issue or post about it in a public
+   [data breach form](https://amsterdamumc.iprova.nl/cases/fillout/#/new/?formId=810) (intranet only). Don't open a public GitHub issue or post about it in a public
    channel.
 
 Then read on.
@@ -165,7 +165,7 @@ do you avoid?
 ## Solution
 
 First: make the repository private, then contact your data steward
-(subject SECURITY INCIDENT) and fill in the [data breach form](https://tulpintranet.nl/f5-w-68747470733a2f2f616d7374657264616d756d632e6970726f76612e6e6c$$/cases/fillout/#/new/?formId=810),
+(subject SECURITY INCIDENT) and fill in the [data breach form](https://amsterdamumc.iprova.nl/cases/fillout/#/new/?formId=810),
 today. The 72-hour clock for reporting a breach may already be running.
 
 Avoid: deleting the file and force-pushing on your own, opening a public
@@ -176,7 +176,7 @@ issue, or waiting until Monday.
 
 ::: {.checklist .saved}
 - I know the three first steps: stop, contain, report.
-- I know who my data steward is and where to find the [data breach form](https://tulpintranet.nl/f5-w-68747470733a2f2f616d7374657264616d756d632e6970726f76612e6e6c$$/cases/fillout/#/new/?formId=810).
+- I know who my data steward is and where to find the [data breach form](https://amsterdamumc.iprova.nl/cases/fillout/#/new/?formId=810).
 - I know a leaked secret is revoked first.
 - I won't bypass a check because of a false positive, but ask for an
   exception.
