@@ -1048,3 +1048,12 @@ pre:not(.sourceCode) {
   list-style: none;
   li { margin-bottom: 0.35rem; }
 }
+
+.leak-status.is-perfect {
+  font-weight: 700;
+  color: darken($amc-teal, 8%);
+  background: rgba($amc-teal, 0.1);
+  border-radius: 999px;
+  padding: 0.2rem 0.75rem;
+}
+.leak-status.is-partial { color: #712B13; }

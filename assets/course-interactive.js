@@ -216,9 +216,9 @@
     status.className = "leak-status";
     status.setAttribute("aria-live", "polite");
     status.textContent = "Click the lines that leak something.";
+    bar.appendChild(status);
     bar.appendChild(check);
     bar.appendChild(reset);
-    bar.appendChild(status);
 
     var out = document.createElement("ol");
     out.className = "leak-explain";
@@ -238,8 +238,19 @@
         else if (isLeak) { line.classList.add("is-missed"); }
         else if (picked[n]) { line.classList.add("is-wrong"); wrong += 1; }
       });
-      status.textContent = "You found " + found + " of " + leaks.length + " leaks" +
-        (wrong ? ", and picked " + wrong + " line" + (wrong > 1 ? "s" : "") + " that " + (wrong > 1 ? "are" : "is") + " fine." : ".");
+      var perfect = found === leaks.length && wrong === 0;
+      if (perfect) {
+        status.innerHTML = '<i class="bi bi-check-circle-fill"></i> All correct! You found all ' +
+          leaks.length + " leaks and nothing else.";
+        status.className = "leak-status is-perfect";
+        reset.textContent = "Start over";
+      } else {
+        status.textContent = "You found " + found + " of " + leaks.length + " leaks" +
+          (wrong ? ", and picked " + wrong + " line" + (wrong > 1 ? "s" : "") + " that " + (wrong > 1 ? "are" : "is") + " fine." : ".") +
+          " The highlighted lines show what you missed.";
+        status.className = "leak-status is-partial";
+        reset.textContent = "Try again";
+      }
       out.innerHTML = "";
       leaks.forEach(function (n) {
         var li = document.createElement("li");
@@ -268,6 +279,7 @@
       check.hidden = false;
       reset.hidden = true;
       status.textContent = "Click the lines that leak something.";
+      status.className = "leak-status";
     });
   }
 
