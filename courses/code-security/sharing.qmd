@@ -193,7 +193,8 @@ jobs:
 
 Your paper has been accepted and you want to make the analysis repository
 public. The current files pass all checks. Two years ago, a student briefly
-committed an Excel file with study data and deleted it in the next commit.
+committed an Excel file with study data. In the next commit, they deleted
+the file again.
 Can you make the repository public?
 :::
 

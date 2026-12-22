@@ -35,13 +35,16 @@ which needs coordination with everyone who has a copy (see
 mostly about making sure things never get committed in the first place.
 
 ::: {.quiz}
-Yesterday you committed `patients.csv`. Today you deleted it and committed
-again. Is the file still in the repository?
+Yesterday you committed `patients.csv`. Today you deleted the file and saved
+that deletion in a new commit. Can someone still find `patients.csv` in the
+repository's history?
 
-- No, deleting it removed it.
-    - The current version no longer has it, but yesterday's commit still does. Anyone with access can get it back.
-- [Yes, the earlier commit still contains it.]{.correct}
-    - Every commit is a full snapshot. Deleting the file only changes the newest one.
+- No, the deletion removed it.
+    - The newest version no longer has it, but yesterday's commit still does. Anyone with access to the repository can get it back.
+- [Yes, yesterday's commit still contains it.]{.correct}
+    - Every commit is a full snapshot. Your new commit only records that the file is gone from now on.
+- Only if the repository is public.
+    - Private or public makes no difference to the history. It only changes who can read it.
 - Only if the repository is public.
     - Private or public makes no difference to the history. It only changes who can read it.
 :::
