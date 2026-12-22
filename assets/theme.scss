@@ -278,6 +278,30 @@ h3 { font-size: 1.2rem; }
   border-left-width: 5px !important;
   box-shadow: 0 2px 10px rgba(0, 55, 63, 0.04);
   overflow: hidden;
+  margin: 1.75rem 0 !important;
+  line-height: 1.6;
+
+  .callout-header {
+    padding: 0.75rem 1.4rem !important;
+    font-size: 1rem;
+  }
+
+  .callout-body-container,
+  .callout-body {
+    padding: 1rem 1.4rem 1.15rem !important;
+  }
+
+  // Simple callouts have no coloured header: keep the title close to the body
+  &.callout-style-simple .callout-header { padding-bottom: 0 !important; padding-top: 1rem !important; }
+  &.callout-style-simple .callout-body-container { padding-top: 0.5rem !important; }
+
+  .callout-body-container > :last-child,
+  .callout-body > :last-child { margin-bottom: 0; }
+
+  ul, ol { padding-left: 1.4rem; margin-bottom: 0.9rem; }
+  li { margin-bottom: 0.4rem; }
+  li:last-child { margin-bottom: 0; }
+  p { margin-bottom: 0.9rem; }
 }
 
 // ---------- Step timeline ----------
